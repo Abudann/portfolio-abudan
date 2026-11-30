@@ -1,0 +1,37 @@
+---
+title: "LapangIn — Sports Venue Booking"
+slug: "lapangin"
+category: "Web App"
+role: "Full-Stack Web Developer"
+techStack: ["Laravel 11", "PHP 8.2", "MySQL", "Tailwind CSS", "Alpine.js", "Docker", "PHPUnit"]
+timeline: "Nov 2026"
+status: "Completed"
+shortDescription: "Sistem reservasi lapangan olahraga full-stack berbasis Laravel 11 dengan validasi anti-bentrok multi-slot, tarif dinamis siang/malam, voucher promo, Docker, dan laporan PDF/Excel."
+problem: "Pengelola lapangan olahraga konvensional sering mengalami jadwal bentrok (double booking), kerumitan hitung tarif siang vs malam, dan pencatatan pembayaran manual lewat chat."
+solution: "Membangun aplikasi web full-stack Laravel 11 yang menampilkan ketersediaan slot jam secara real-time, mengunci slot anti-bentrok, menghitung tarif otomatis, mendukung verifikasi DP/lunas oleh admin, serta menyediakan kontainerisasi Docker dan pengujian PHPUnit."
+features:
+  [
+    "Katalog lapangan multi-olahraga (Futsal, Badminton, Mini Soccer, Padel, Basket) & cek slot real-time",
+    "Booking multi-slot anti-bentrok dengan kalkulasi tarif otomatis siang (< 18:00) dan malam (>= 18:00)",
+    "Validasi kode promo (kuota, masa berlaku, minimal transaksi) & batas waktu bayar auto-expired",
+    "Pembayaran semi-otomatis (Transfer/QRIS/E-Wallet, DP atau Lunas) dengan verifikasi panel Admin",
+    "Cetak bukti booking PDF (DomPDF) serta rekap laporan transaksi admin ke PDF & Excel",
+    "Kontainerisasi Docker untuk deployment lintas environment & automated tests menggunakan PHPUnit 11",
+  ]
+challenges: "Merancang logika penguncian slot jam multi-slot yang tahan terhadap bentrokan jadwal sekaligus mengelola perubahan status transaksi (pending, expired, verified, rejected) secara konsisten di database."
+lessonsLearned: "Pentingnya memisahkan aturan bisnis (pricing, validasi konflik jadwal, expiry) secara bersih di sisi backend serta mengotomatisasi verifikasinya melalui PHPUnit feature & unit testing."
+order: 3
+featured: true
+thumbnail: "/images/projects/thumb-lapangin.png"
+demoUrl: "https://lapangin-three.vercel.app/"
+---
+
+# LapangIn — Sistem Informasi Booking Lapangan Olahraga
+
+**LapangIn** adalah aplikasi web full-stack berbasis **Laravel 11** yang mendigitalisasi alur reservasi lapangan olahraga dari pencarian slot hingga pelaporan transaksi.
+
+## Arsitektur & Deployment
+
+- **Backend & Validasi Bisnis:** Laravel 11 (PHP 8.2+) mengelola validasi jadwal anti-bentrok, tarif dinamis siang/malam, serta verifikasi pembayaran multi-role (Guest, Member, Admin).
+- **Frontend Responsif:** Blade Templates dipadukan dengan **Tailwind CSS 3**, **Alpine.js**, dan **Vite 6** untuk pengalaman pemesanan yang cepat tanpa perlu menunggu balasan chat.
+- **Kesiapan Produksi:** Dilengkapi `Dockerfile` untuk deployment terisolasi, ekspor laporan PDF/Excel (`laravel-dompdf`, `maatwebsite/excel`), serta pengujian otomatis dengan **PHPUnit 11**.

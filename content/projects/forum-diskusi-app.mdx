@@ -1,0 +1,46 @@
+---
+title: "Forum Diskusi App — Testing & CI/CD"
+slug: "forum-diskusi-app"
+category: "Web App"
+role: "Full-Stack Web Developer & QA Automation"
+techStack: ["React 19", "Redux Toolkit", "Vitest", "Cypress", "Storybook", "GitHub Actions", "Vercel"]
+timeline: "Agu – Sep 2026"
+status: "Completed"
+shortDescription: "Aplikasi forum diskusi React 19 & Redux Toolkit yang dilengkapi automation testing berlapis (Unit, Integration, Component, E2E Cypress), Storybook, dan CI/CD GitHub Actions."
+problem: "Aplikasi front-end modern rentan mengalami regresi bug saat fitur bertambah jika hanya mengandalkan pengujian manual dan deployment tanpa gerbang validasi otomatis."
+solution: "Membangun aplikasi forum diskusi dengan state management Redux Toolkit yang terukur, menambahkan 4 lapisan automated testing (Vitest, React Testing Library, Cypress E2E), dokumentasi UI di Storybook, serta pipeline CI/CD GitHub Actions dengan proteksi branch main."
+features:
+  [
+    "Autentikasi pengguna (Register, Login, Logout, Session Preload)",
+    "Daftar thread, filter kategori reaktif, komentar, dan leaderboards",
+    "Optimistic UI Upvote & Downvote pada thread dan komentar",
+    "14 Unit Tests (Reducer), 7 Integration Tests (Thunk + API Mocking), Component Tests, dan Cypress E2E",
+    "Storybook dokumentasi komponen UI terisolasi (VoteButton, Avatar, ThreadItem)",
+    "GitHub Actions CI + Branch Protection pada main + Auto-Deploy ke Vercel",
+  ]
+challenges: "Memastikan seluruh test suite (ESLint, Vitest, dan Cypress E2E) berjalan deterministik di environment headless CI serta mengonfigurasi aturan Branch Protection agar kode tidak pernah masuk ke production tanpa status check lolos."
+lessonsLearned: "Disiplin automated testing dan CI/CD membuat iterasi fitur maupun refactoring jauh lebih percaya diri dan cepat menangkap bug sebelum sampai ke pengguna."
+order: 1
+featured: true
+thumbnail: "/images/projects/thumb-forum-diskusi.png"
+demoUrl: "https://forum-diskusi-app-beta.vercel.app/"
+screenshots:
+  [
+    "/images/projects/thumb-forum-diskusi.png",
+    "/images/projects/forum-diskusi/ci-check-pass.png",
+    "/images/projects/forum-diskusi/branch-protection.png"
+  ]
+---
+
+# Forum Diskusi App — Automation Testing & CI/CD
+
+Proyek ini berfokus bukan sekadar pada tampilan dan fitur aplikasi web, melainkan pada **rekayasa kualitas perangkat lunak (Software Quality Engineering)** dari sisi front-end hingga pipeline rilis.
+
+## Arsitektur Testing Berlapis
+
+Setiap perubahan kode diverifikasi secara otomatis sebelum diizinkan bergabung ke branch `main`:
+
+1. **Unit Testing (Vitest):** 14 skenario pengujian pada reducer `threads` dan `threadDetail` untuk memvalidasi perubahan state secara murni.
+2. **Integration Testing (Thunk + API Mocking):** 7 skenario pengujian asynchronous thunk (`shared`, `authUser`, `threads`) dengan mocking API.
+3. **Component Testing (React Testing Library):** Memastikan komponen interaktif (`VoteButton`, `ThreadItem`, `LoginPage`, `RegisterPage`) merespons input pengguna sesuai spesifikasi.
+4. **End-to-End Testing (Cypress):** Menguji alur autentikasi nyata di browser secara otomatis dalam pipeline GitHub Actions sebelum auto-deploy ke **Vercel**.

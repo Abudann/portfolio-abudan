@@ -1,0 +1,35 @@
+---
+title: "Riso Shorts Studio — AI Agent Skill Pack"
+slug: "riso-shorts-skills"
+category: "CLI & AI Tools"
+role: "AI Workflow & Prompt Systems Engineer"
+techStack: ["Prompt Engineering", "React (Remotion)", "Three.js", "Python", "FFmpeg"]
+timeline: "Okt – Nov 2026"
+status: "Maintained"
+shortDescription: "Paket plugin & custom skill agen AI modular (3-skill pipeline) dengan protokol system prompt terstruktur, render lokal Remotion/Three.js, dan gerbang QA Python otomatis."
+problem: "Output generatif dari AI sering kali tidak konsisten secara gaya visual, struktur narasi, maupun kualitas teknis jika hanya mengandalkan prompt bebas tanpa arsitektur dan validasi otomatis."
+solution: "Merancang arsitektur plugin agen AI 3-tahap (riso-story-architect, riso-2d-explainer, riso-diorama-3d) lengkap dengan blueprint narasi, sistem desain 5-tinta Risograph, render deterministik berbasis kode (React Remotion & Three.js), dan gerbang QA Python otomatis."
+features:
+  [
+    "Arsitektur 3-Skill Modular yang berbagi satu standar narasi dan DNA visual",
+    "System prompt terstruktur lengkap dengan guardrail anti-drift dan aturan produksi",
+    "Gerbang Script QA otomatis (script_qa.py) dengan ambang kelulusan >= 80/100",
+    "Pipeline render 2D (React + SVG di Remotion) dan 2.5D (Three.js + @remotion/three) 100% lokal",
+    "Audio mastering otomatis (-14 LUFS via FFmpeg) & verifikasi video (short_qa.py)",
+  ]
+challenges: "Menerjemahkan kriteria kreatif dan teknis yang kompleks menjadi instruksi agen AI yang deterministik, dapat diulang, dan terverifikasi secara programatik tanpa bergantung pada generator video AI eksternal."
+lessonsLearned: "Kunci AI-assisted engineering yang andal bukan pada prompt yang panjang, melainkan kombinasi arsitektur modular, kontrak data yang jelas, dan automated QA gate untuk memverifikasi setiap output AI."
+order: 5
+featured: true
+thumbnail: "/images/projects/thumb-riso-shorts-skills.png"
+---
+
+# Riso Shorts Studio — Custom AI Agent Plugin & QA Pipeline
+
+Proyek ini mengeksplorasi bagaimana **Prompt Engineering** dan **Software Engineering** digabungkan menjadi sistem produksi yang deterministik dan terukur.
+
+## Arsitektur 3-Skill Pipeline
+
+1. **`riso-story-architect`:** Mengubah topik mentah menjadi naskah terstruktur dengan blueprint narasi, lalu memvalidasinya secara otomatis menggunakan `script_qa.py` sebelum lanjut ke tahap kode.
+2. **`riso-2d-explainer` & `riso-diorama-3d`:** Mengubah spesifikasi naskah menjadi komponen animasi berbasis kode (**React + SVG di Remotion** dan **Three.js 2.5D Diorama**) yang dirender 100% lokal.
+3. **Automated Audio & Video QA:** Menyatukan mixing audio standar `-14 LUFS` melalui **FFmpeg** dan pengecekan zona aman otomatis lewat `short_qa.py`.

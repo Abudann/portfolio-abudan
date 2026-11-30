@@ -1,0 +1,39 @@
+---
+title: "env-sync-checker — CLI & GitHub Action"
+slug: "env-sync-checker"
+category: "CLI & AI Tools"
+role: "Creator & Open-Source Maintainer"
+techStack: ["TypeScript", "Node.js", "Vitest", "tsup", "GitHub Actions", "npm"]
+timeline: "Agu – Sep 2026"
+status: "Maintained"
+shortDescription: "Open-source CLI tool (rilis di npm) dan GitHub Action untuk mendeteksi selisih variabel .env vs .env.example secara otomatis sebelum memicu error di produksi."
+problem: "Developer sering menambahkan environment variable baru ke file .env lokal tetapi lupa memperbarui .env.example, menyebabkan error runtime yang sulit dilacak saat rekan tim melakukan clone atau saat deploy ke produksi."
+solution: "Membangun CLI tool ringan berbasis TypeScript & Node.js yang bisa langsung dijalankan lewat npx env-sync-checker maupun dipasang sebagai GitHub Action otomatis pada pipeline CI."
+features:
+  [
+    "Zero-install execution langsung via npx env-sync-checker",
+    "Deteksi instan missing keys dan extra keys antara .env dan .env.example",
+    "Integrasi siap pakai sebagai GitHub Action (action.yml) untuk memblokir PR yang tidak sinkron",
+    "Exit code non-zero otomatis untuk integrasi CI/CD yang ketat",
+    "100% teruji dengan Vitest unit tests dan strict TypeScript typechecking",
+  ]
+challenges: "Menemukan dan memperbaiki bug logika conditional-skip pada workflow YAML GitHub Actions yang sempat melewatkan step verifikasi saat script sebelumnya gagal."
+lessonsLearned: "Pengalaman langsung mengelola siklus hidup paket open-source dari bundling tsup, semantic versioning di npm registry, hingga debugging skrip otomasi CI."
+order: 4
+featured: true
+thumbnail: "/images/projects/thumb-env-sync-checker.png"
+demoUrl: "https://www.npmjs.com/package/env-sync-checker"
+githubUrl: "https://github.com/Abudann/env-sync-checker"
+---
+
+# env-sync-checker — Open-Source CLI Tool & GitHub Action
+
+`env-sync-checker` adalah perkakas developer (*developer tool*) open-source yang saya rancang dan publikasikan langsung ke **npm registry** untuk menyelesaikan masalah klasik sinkronisasi konfigurasi environment di proyek tim.
+
+## Cara Pakai
+
+```bash
+npx env-sync-checker
+```
+
+Perintah tersebut langsung membandingkan kunci di `.env` dan `.env.example`, melaporkan variabel yang hilang atau berlebih secara jelas, dan mengembalikan exit code yang sesuai agar bisa dipasang sebagai pengaman otomatis di **GitHub Actions**.

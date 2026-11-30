@@ -1,0 +1,44 @@
+---
+title: "SubWise — Offline Subscription Tracker"
+slug: "subwise"
+category: "Mobile App"
+role: "Mobile Engineer & UI/UX Designer"
+techStack: ["Flutter 3.29", "Dart", "Riverpod 2", "Drift (SQLite)", "GoRouter", "Figma"]
+timeline: "Okt – Nov 2026"
+status: "Completed"
+shortDescription: "Aplikasi pelacak langganan & tagihan berulang 100% offline-first berbasis Flutter dengan Clean Architecture, 94/94 automated tests, dan sistem desain Botanical Expressive di Figma."
+problem: "Banyak pengguna lupa membatalkan auto-renewal langganan digital, namun aplikasi tracker di pasaran umumnya penuh iklan, mewajibkan login cloud, atau meminta akses rekening bank."
+solution: "Merancang dan membangun SubWise dari nol dengan pendekatan 100% offline-first menggunakan Drift SQLite, Riverpod 2, konversi kurs otomatis ter-cache (Frankfurter ECB API), serta sistem desain kustom Botanical Expressive yang sinkron 1:1 antara Figma dan Flutter."
+features:
+  [
+    "100% Offline-First tanpa iklan, tanpa tracker, dan tanpa login bank",
+    "Sistem desain Botanical Expressive (Light Curved Forest & Dark Organic Wash) 1:1 Figma ke Flutter",
+    "Interactive Donut Chart dengan label persen anti-tumpuk & Flowing Wavy Progress Bar berbasis CustomPainter",
+    "4 utilitas cepat offline: Kalender Tagihan, Simulasi Hemat, Pengingat H-3, dan Ekspor CSV",
+    "Konversi multi-mata uang otomatis (USD/EUR ke IDR) menggunakan Frankfurter API dengan cache lokal",
+    "94/94 automated tests passing (Unit, Widget, Integration) & 0 warnings (very_good_analysis)",
+  ]
+challenges: "Menemukan dan menyelesaikan bug SqliteException(2067) saat memperbarui cache kurs mata uang di Drift SQLite — disebabkan insertOnConflictUpdate() yang secara default menargetkan primary key id alih-alih composite UNIQUE(base_currency, target_currency)."
+lessonsLearned: "Menyatukan craft visual (keluar dari UI generik) dengan disiplin arsitektur (Feature-First Clean Architecture, RepaintBoundary untuk performa animasi 60fps, serta regression testing untuk setiap bug database nyata)."
+order: 2
+featured: true
+thumbnail: "/images/projects/thumb-subwise.png"
+screenshots:
+  [
+    "/images/projects/subwise/01-cover-hero.png",
+    "/images/projects/subwise/02-design-system.png",
+    "/images/projects/subwise/03-interactive-craft.png",
+    "/images/projects/subwise/04-utility-sheets.png",
+    "/images/projects/subwise/05-architecture-stats.png"
+  ]
+---
+
+# SubWise — 100% Offline-First Subscription Tracker
+
+**SubWise** lahir dari keresahan sederhana soal tagihan langganan yang diam-diam terpotong otomatis, sekaligus menjadi pembuktian bagaimana desain visual yang matang dan rekayasa perangkat lunak yang ketat bisa berjalan beriringan.
+
+## Highlight Rekayasa & Kualitas Kode
+
+- **Performa UI Ringan:** Animasi `WavyProgressBar` diisolasi di dalam `RepaintBoundary` + `CustomPainter(repaint: controller)` sehingga tidak memicu *widget rebuild* setiap frame serta menghormati preferensi *Reduce Motion*.
+- **Root Cause Analysis Bug Database:** Kasus `SqliteException(2067)` pada pembaruan cache kurs diselesaikan secara permanen dengan `DoUpdate(..., target: [baseCurrency, targetCurrency])` dan dikunci dengan *regression test*.
+- **Teruji Otomatis:** Seluruh **94/94 automated tests** lolos dengan **0 analyzer warnings** di bawah aturan ketat `very_good_analysis`.
