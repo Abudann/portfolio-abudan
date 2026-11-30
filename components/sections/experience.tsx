@@ -20,8 +20,8 @@ export function Experience() {
     <section id="experience" className="py-24 md:py-32">
       <div className="section-container">
         <SectionHeading
-          title="Experience"
-          subtitle="Perjalanan profesional saya — dari jaringan komputer hingga web development."
+          title="Experience & Achievements"
+          subtitle="Perjalanan teknis dan pencapaian saya — dari jaringan komputer, full-stack engineering, hingga kompetisi internasional."
         />
 
         {/* Timeline */}

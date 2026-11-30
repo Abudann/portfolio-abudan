@@ -82,7 +82,7 @@ export function Certificates() {
               <div className="mt-auto border-t border-[var(--border)] pt-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--foreground-muted)]">
                   <span>{cert.date}</span>
-                  {cert.credentialId !== "-" && (
+                  {cert.credentialId && (
                     <span className="font-mono">ID: {cert.credentialId}</span>
                   )}
                 </div>

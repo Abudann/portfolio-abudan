@@ -33,10 +33,7 @@ export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer
-      className="border-t border-[var(--border)] bg-[var(--background-secondary)]"
-      role="contentinfo"
-    >
+    <footer className="border-t border-[var(--border)] bg-[var(--background-secondary)]">
       <div className="section-container py-12 md:py-16">
         {/* Top section */}
         <div className="flex flex-col items-center gap-8 md:flex-row md:justify-between">
@@ -52,7 +49,7 @@ export function Footer() {
           </div>
 
           {/* Quick links */}
-          <nav aria-label="Footer navigation">
+          <nav aria-label="Footer">
             <ul className="flex flex-wrap justify-center gap-6">
               {footerLinks.map((link) => (
                 <li key={link.href}>

@@ -94,8 +94,7 @@ export function Navbar() {
       >
         <nav
           className="section-container flex h-16 items-center justify-between md:h-18"
-          role="navigation"
-          aria-label="Main navigation"
+          aria-label="Primary"
         >
           {/* Logo / Name */}
           <Link

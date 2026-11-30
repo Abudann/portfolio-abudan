@@ -47,7 +47,7 @@ export function About() {
             <div className="shadow-card relative h-72 w-72 overflow-hidden rounded-2xl border border-[var(--border)] md:h-80 md:w-80">
               <Image
                 src="/images/about-coding.jpg"
-                alt="Foto Abudan sedang coding dengan VS Code di cafe"
+                alt="Abudan menulis kode menggunakan VS Code"
                 fill
                 className="object-cover"
                 sizes="(max-width: 768px) 288px, 320px"

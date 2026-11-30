@@ -2,7 +2,6 @@
 
 import { useState, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
-import { Turnstile } from "@marsidev/react-turnstile";
 import dynamic from "next/dynamic";
 import { Send, MapPin, Mail, Loader2, CheckCircle2 } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -188,6 +187,7 @@ export function Contact() {
                       type="text"
                       id="name"
                       name="name"
+                      autoComplete="name"
                       required
                       className="focus:border-accent-400 focus:ring-accent-400 rounded-xl border border-[var(--border)] bg-[var(--background-secondary)] px-4 py-3 text-sm text-[var(--foreground)] transition-colors focus:ring-1 focus:outline-none"
                       placeholder="Nama Anda"
@@ -201,6 +201,7 @@ export function Contact() {
                       type="email"
                       id="email"
                       name="email"
+                      autoComplete="email"
                       required
                       className="focus:border-accent-400 focus:ring-accent-400 rounded-xl border border-[var(--border)] bg-[var(--background-secondary)] px-4 py-3 text-sm text-[var(--foreground)] transition-colors focus:ring-1 focus:outline-none"
                       placeholder="email@anda.com"

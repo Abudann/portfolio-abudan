@@ -20,18 +20,23 @@ const inter = Inter({
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-abudan.vercel.app"),
   title: {
-    default: "Abudan — Software Engineer Portfolio",
+    default: "Abudan — Full-Stack Developer & AI-Assisted Engineer",
     template: "%s | Abudan",
   },
   description:
-    "Portfolio Abudan — Fullstack Web Developer yang membangun aplikasi web dari front-end sampai back-end menggunakan React, Node.js, dan Laravel.",
+    "Portfolio Abudan — Full-Stack Web & Mobile Developer (React, TypeScript, Node.js, Laravel, Flutter) dengan fokus pada AI-assisted engineering, automated testing, dan CI/CD.",
   keywords: [
     "Abudan",
     "Software Engineer",
     "Fullstack Web Developer",
+    "AI-Assisted Engineering",
+    "Prompt Engineer",
     "React Developer",
+    "TypeScript Developer",
     "Node.js Developer",
     "Laravel Developer",
+    "Flutter Developer",
+    "CI/CD",
     "Portfolio",
     "Jakarta",
     "Indonesia",
@@ -42,16 +47,16 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: "Abudan Portfolio",
-    title: "Abudan — Software Engineer Portfolio",
+    title: "Abudan — Full-Stack Developer & AI-Assisted Engineer",
     description:
-      "Fullstack Web Developer yang membangun aplikasi web dari front-end sampai back-end menggunakan React, Node.js, dan Laravel.",
+      "Full-Stack Web & Mobile Developer (React, TypeScript, Node.js, Laravel, Flutter) dengan fokus pada AI-assisted engineering, automated testing, dan CI/CD.",
     images: [{ url: "/og-default.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abudan — Software Engineer Portfolio",
+    title: "Abudan — Full-Stack Developer & AI-Assisted Engineer",
     description:
-      "Fullstack Web Developer yang membangun aplikasi web dari front-end sampai back-end menggunakan React, Node.js, dan Laravel.",
+      "Full-Stack Web & Mobile Developer (React, TypeScript, Node.js, Laravel, Flutter) dengan fokus pada AI-assisted engineering, automated testing, dan CI/CD.",
     images: ["/og-default.png"],
   },
   robots: {

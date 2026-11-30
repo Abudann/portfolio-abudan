@@ -311,6 +311,101 @@ body {
   }
 }
 
+/* Horizontal scrollable tablist with scroll-driven edge fades */
+@property --tab-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --tab-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.tablist-scroller {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  scroll-padding-inline: 2rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  --tab-fade-size: 2rem;
+}
+
+.tablist-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll(self inline)) {
+  .tablist-scroller {
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--tab-fade-start) 100% no-repeat
+        no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--tab-fade-end) 100% no-repeat
+        no-clip;
+    animation:
+      tab-reveal-fade-start linear both,
+      tab-hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range:
+      0 var(--tab-fade-size),
+      calc(100% - var(--tab-fade-size)) 100%;
+  }
+}
+
+@supports not (animation-timeline: scroll(self inline)) {
+  .tablist-scroller {
+    mask:
+      linear-gradient(black, black) no-clip subtract,
+      linear-gradient(to right, black, transparent) 0 0 / var(--tab-fade-start) 100% no-repeat
+        no-clip,
+      linear-gradient(to right, transparent, black) 100% 0 / var(--tab-fade-end) 100% no-repeat
+        no-clip;
+    transition:
+      --tab-fade-start 0.2s,
+      --tab-fade-end 0.2s;
+  }
+
+  .tablist-scroller.more-start {
+    --tab-fade-start: var(--tab-fade-size);
+  }
+
+  .tablist-scroller.more-end {
+    --tab-fade-end: var(--tab-fade-size);
+  }
+}
+
+@keyframes tab-reveal-fade-start {
+  to {
+    --tab-fade-start: var(--tab-fade-size);
+  }
+}
+
+@keyframes tab-hide-fade-end {
+  from {
+    --tab-fade-end: var(--tab-fade-size);
+  }
+}
+
+/* Selected tab indicator using border pseudo-element (WCAG 1.4.1 & Forced Colors safe) */
+.project-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.project-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0.75rem 0;
+  border-block-end: 2.5px solid var(--color-accent-400);
+  border-radius: 9999px;
+}
+
 /* ==========================================================================
    Prefers Reduced Motion (Section 25 — mandatory)
    ========================================================================== */

@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/utils";
 
 export const runtime = "edge";
-export const alt = "Abudan — Fullstack Web Developer Portfolio";
+export const alt = "Abudan — Full-Stack Developer & AI-Assisted Engineer Portfolio";
 export const size = {
   width: 1200,
   height: 630,

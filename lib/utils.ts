@@ -25,18 +25,19 @@ export function formatWhatsAppLink(phone: string, message?: string): string {
  */
 export const siteConfig = {
   name: "Abudan",
-  title: "Abudan — Software Engineer Portfolio",
+  title: "Abudan — Full-Stack Developer & AI-Assisted Engineer",
   description:
-    "Fullstack Web Developer yang membangun aplikasi web dari front-end sampai back-end menggunakan React, Node.js, dan Laravel.",
+    "Full-Stack Web & Mobile Developer (React, TypeScript, Node.js, Laravel, Flutter) yang membangun aplikasi teruji dengan AI-assisted engineering, automated testing, dan CI/CD.",
   tagline:
-    "Membangun aplikasi web dari front-end sampai back-end — dari React & Node.js hingga Laravel — dengan fokus pada antarmuka yang rapi dan sistem yang solid.",
+    "Membangun aplikasi web, mobile, dan developer tools end-to-end — dari React, Node.js, dan Laravel hingga Flutter — dengan disiplin automated testing, CI/CD, dan AI-assisted engineering.",
   roles: [
-    "Fullstack Web Developer",
-    "JavaScript & PHP Developer",
-    "Building with React, Node.js & Laravel",
+    "Full-Stack Web & Mobile Developer",
+    "AI-Assisted Software Engineer",
+    "React, TypeScript, Laravel & Flutter",
+    "Automated Testing & CI/CD Builder",
   ],
   location: "Jakarta, Indonesia",
-  locationNote: "Terbuka untuk kerja remote",
+  locationNote: "Terbuka untuk kerja remote, hybrid, & WFO Jakarta",
   email: "abudanoffice@gmail.com",
   availableForWork: true,
   social: {
@@ -45,52 +46,67 @@ export const siteConfig = {
     email: "mailto:abudanoffice@gmail.com",
     whatsapp: formatWhatsAppLink(
       "0857-1006-3824",
-      "Halo Abudan, saya tertarik untuk berdiskusi tentang project."
+      "Halo Abudan, saya tertarik untuk berdiskusi tentang project atau peluang kerja."
     ),
   },
   stats: {
-    projectsCompleted: 4,
-    yearsLearning: 2,
-    techStackMastered: 10,
+    projectsCompleted: 9,
+    yearsLearning: 3,
+    techStackMastered: 18,
   },
   about: {
-    story: `Perjalanan saya di dunia teknologi dimulai dari jaringan komputer — instalasi LAN/WLAN, konfigurasi Mikrotik, hingga magang sebagai teknisi jaringan. Dari situ saya belajar bahwa sistem yang baik butuh fondasi yang rapi, baik jaringan fisik maupun kode.
+    story: `Perjalanan saya di dunia teknologi dimulai dari infrastruktur jaringan komputer — instalasi LAN/WLAN, konfigurasi Mikrotik, sertifikasi BNSP Level II, hingga magang sebagai teknisi jaringan. Dari sana saya terbiasa melihat sistem secara menyeluruh: dari lapisan infrastruktur hingga antarmuka pengguna.
 
-Kini saya menempuh S1 Informatika di Universitas Nusa Mandiri dengan fokus Rekayasa Perangkat Lunak, dan mempraktikkannya lewat project nyata — dashboard admin, aplikasi web ber-AI, hingga marketplace berbasis Laravel. Saya tidak menutup diri di satu ekosistem: React, Node.js, dan Laravel/PHP semua saya pakai sesuai kebutuhan project, bukan sebaliknya.`,
+Kini saya menempuh S1 Informatika di Universitas Nusa Mandiri (IPK 3.95/4.00) dan merupakan lulusan Coding Camp by DBS Foundation 2026. Saya aktif membangun produk nyata lintas platform — mulai dari web app React/TypeScript lengkap dengan Cypress E2E & CI/CD, sistem reservasi Laravel + Docker, aplikasi mobile Flutter offline-first (94 automated tests), CLI tool open-source di npm, hingga custom AI agent workflow. Saya juga berkesempatan menjadi Grand Finalist & Main Presenter di kompetisi internasional IEEE YESIST12 2026.`,
     vision:
-      "Menjadi software engineer yang mampu membangun produk digital end-to-end secara mandiri maupun dalam tim, dengan kualitas kode dan pengalaman pengguna yang bisa diandalkan di industri teknologi.",
+      "Menjadi software engineer yang mampu merancang, membangun, menguji, dan merilis produk digital end-to-end secara andal — menggabungkan kecepatan AI-assisted engineering dengan disiplin rekayasa perangkat lunak.",
     mission: [
-      "Terus memperluas kemampuan lintas stack (JavaScript ecosystem maupun PHP/Laravel) agar bisa beradaptasi dengan kebutuhan tim mana pun.",
-      "Membuktikan kompetensi lewat project nyata yang selesai dan bisa dipakai, bukan sekadar daftar sertifikat.",
-      "Berkontribusi aktif dalam kolaborasi tim dan terus belajar dari setiap proses pengembangan produk.",
+      "Membangun aplikasi lintas stack (React/TypeScript, Node.js, Laravel, Flutter) yang teruji otomatis melalui unit, integration, hingga E2E testing.",
+      "Mengembangkan alur kerja AI-assisted development yang terstruktur lengkap dengan code review, debugging mandiri, dan QA gate otomatis.",
+      "Membuktikan kompetensi lewat produk nyata yang live, terukur, dan berdampak, bukan sekadar daftar teori.",
     ],
     funFacts: [
-      "Memulai karier teknis dari dunia jaringan komputer sebelum beralih total ke software development.",
-      "Migrasi penuh dari Windows ke Linux (Fedora) untuk lingkungan kerja development sehari-hari.",
-      "Menjadikan olahraga rutin sebagai bagian tetap dari jadwal harian, sama disiplinnya dengan coding.",
+      "Memulai karier teknis dari dunia jaringan komputer (BNSP Level II) sebelum beralih penuh ke software engineering.",
+      "Menggunakan Linux (Fedora) sebagai sistem operasi harian untuk development, Docker, dan otomasi workflow.",
+      "Menjadikan olahraga rutin sebagai bagian tetap dari jadwal harian, sama disiplinnya dengan menulis test & coding.",
     ],
-    hobbies: ["Gaming", "Eksplorasi teknologi/tools baru", "Olahraga rutin"],
+    hobbies: ["Eksplorasi AI & developer tools", "Gaming", "Olahraga rutin"],
     languages: [
       { name: "Bahasa Indonesia", level: "Penutur Asli" },
-      { name: "English", level: "Professional Working Proficiency" },
+      { name: "English", level: "Intermediate (Technical Docs & Presentations)" },
     ],
   },
   experience: [
     {
-      company: "NusantaraLens",
-      position: "Fullstack Web Developer",
+      company: "IEEE YESIST12 2026 (International Competition)",
+      position: "Grand Finalist & Main Presenter",
+      type: "International",
+      location: "BSI Convention Centre, Jakarta",
+      startDate: "Oct 2026",
+      endDate: "Oct 2026",
+      description:
+        "Terpilih sebagai Grand Finalist dari 2.000+ tim peserta global pada kategori Special Track inovasi teknologi.",
+      responsibilities: [
+        "Dipercaya sebagai Main English Presenter untuk memaparkan NutriScan (aplikasi pengenalan nutrisi makanan berbasis AI, Flutter & Firebase) di hadapan juri internasional",
+        "Berkolaborasi dengan tim riset mahasiswa untuk menyempurnakan alur aplikasi dan kualitas demo teknis saat Grand Finale",
+      ],
+      techStack: ["Flutter", "Firebase", "AI Vision", "Technical Pitching"],
+    },
+    {
+      company: "NusantaraLens (Coding Camp Capstone)",
+      position: "Full-Stack Web Developer",
       type: "Project-Based",
       location: "Jakarta, Indonesia",
       startDate: "Feb 2026",
-      endDate: "July 2026",
+      endDate: "Jul 2026",
       description:
-        "Mengembangkan aplikasi web NusantaraLens yang mengintegrasikan fitur Asisten AI dengan fokus pada UI/UX interaktif.",
+        "Mengembangkan aplikasi web NusantaraLens yang mengintegrasikan fitur Asisten AI interaktif dengan fokus pada UI/UX dan performa.",
       responsibilities: [
-        "Merancang dan mengimplementasikan komponen front-end utama (Navbar, Hero, AI Assistant)",
-        "Membangun aplikasi menggunakan React dengan Vite, mengelola state management",
-        "Berkolaborasi dalam tim untuk integrasi front-end dan back-end",
+        "Merancang dan mengimplementasikan komponen front-end utama (Navbar, Hero, AI Assistant) menggunakan React dan Vite",
+        "Mendiagnosis dan menyelesaikan bug state/memory leak pada fitur chat real-time dengan custom React hooks",
+        "Berkolaborasi dalam tim untuk integrasi API antara front-end dan back-end Node.js",
       ],
-      techStack: ["React", "Vite", "JavaScript"],
+      techStack: ["React", "Vite", "Node.js", "AI Assistant"],
     },
     {
       company: "Proyek UniQuest (Lomba PIKMI)",
@@ -102,8 +118,8 @@ Kini saya menempuh S1 Informatika di Universitas Nusa Mandiri dengan fokus Rekay
       description:
         "Mengembangkan UniQuest, platform untuk absensi, riwayat aktivitas, penilaian perilaku, dan sistem reward mahasiswa.",
       responsibilities: [
-        "Membangun dashboard admin responsif menggunakan ReactJS dan Tailwind CSS",
-        "Bekerja sama dalam tim dengan pembagian tugas front-end dan back-end",
+        "Membangun dashboard admin responsif menggunakan React.js dan Tailwind CSS",
+        "Bekerja sama dalam tim lintas peran dengan pembagian tugas front-end dan back-end",
       ],
       techStack: ["React", "Tailwind CSS"],
     },
@@ -118,8 +134,8 @@ Kini saya menempuh S1 Informatika di Universitas Nusa Mandiri dengan fokus Rekay
         "Menginstalasi infrastruktur jaringan dan melakukan troubleshooting perangkat jaringan di lingkungan kampus.",
       responsibilities: [
         "Menginstalasi kabel LAN dan perangkat jaringan di ruang kelas serta laboratorium",
-        "Melakukan pengecekan koneksi internet dan troubleshooting perangkat jaringan",
-        "Membantu tim IT dalam penyusunan dokumentasi konfigurasi",
+        "Melakukan pengecekan konektivitas rutin dan troubleshooting perangkat jaringan",
+        "Membantu tim IT menyusun dokumentasi konfigurasi dasar dan laporan operasional harian",
       ],
       techStack: ["LAN/WLAN", "Mikrotik", "Troubleshooting"],
     },
@@ -133,7 +149,7 @@ Kini saya menempuh S1 Informatika di Universitas Nusa Mandiri dengan fokus Rekay
       endYear: "2027 (Estimasi)",
       gpa: "3.95/4.00",
       description:
-        "Aktif terlibat dalam pengembangan aplikasi, proyek teknologi, dan kompetisi inovasi digital.",
+        "Aktif dalam pengembangan aplikasi full-stack, automated testing, open-source tooling, serta kompetisi inovasi teknologi internasional.",
     },
     {
       institution: "SMK Jakarta Timur 1",
@@ -142,10 +158,17 @@ Kini saya menempuh S1 Informatika di Universitas Nusa Mandiri dengan fokus Rekay
       startYear: "2021",
       endYear: "2024",
       description:
-        "Fokus pada jaringan komputer, instalasi infrastruktur, dan troubleshooting sistem operasional.",
+        "Fokus pada jaringan komputer, instalasi infrastruktur, konfigurasi Mikrotik, dan troubleshooting sistem operasional.",
     },
   ],
   certificates: [
+    {
+      title: "Coding Camp by DBS Foundation — Full-Stack Web Developer",
+      issuer: "DBS Foundation × Dicoding",
+      date: "Feb – Jul 2026",
+      credentialId: "Generasi Mandiri",
+      credentialUrl: "",
+    },
     {
       title: "Belajar Fundamental Back-End dengan JavaScript",
       issuer: "Dicoding Academy",
@@ -175,17 +198,10 @@ Kini saya menempuh S1 Informatika di Universitas Nusa Mandiri dengan fokus Rekay
       credentialUrl: "https://dicoding.com/certificates/L4PQ9M9NOPO1",
     },
     {
-      title: "Belajar Membuat Front-End Web untuk Pemula",
-      issuer: "Dicoding Academy",
-      date: "02 April 2026",
-      credentialId: "0LZ0Y26E3X65",
-      credentialUrl: "https://dicoding.com/certificates/0LZ0Y26E3X65",
-    },
-    {
-      title: "React Native - Membuat To-Do List App",
-      issuer: "Universitas Nusa Mandiri",
-      date: "29 April 2025",
-      credentialId: "-",
+      title: "Sertifikat Kompetensi Level II — Teknik Komputer & Jaringan",
+      issuer: "BNSP (LSP SMKN 7 Jakarta)",
+      date: "Mei 2024",
+      credentialId: "Level II TKJ",
       credentialUrl: "",
     },
   ],
