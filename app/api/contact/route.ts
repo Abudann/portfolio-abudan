@@ -12,9 +12,13 @@ const MAX_MESSAGE = 5000;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /* ------------------------------------------------------------------ */
-/*  Resend Instance                                                   */
+/*  Resend Instance (Lazy init so CI builds don't require runtime key)*/
 /* ------------------------------------------------------------------ */
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResendClient(): Resend | null {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return null;
+  return new Resend(apiKey);
+}
 
 /* ------------------------------------------------------------------ */
 /*  Simple In-Memory Rate Limiter (per serverless instance)           */
@@ -135,6 +139,15 @@ export async function POST(req: Request) {
     }
 
     // --- Send Email via Resend ---
+    const resend = getResendClient();
+    if (!resend) {
+      console.error("RESEND_API_KEY is not configured.");
+      return NextResponse.json(
+        { error: "Email service is not configured" },
+        { status: 503 }
+      );
+    }
+
     const { data, error } = await resend.emails.send({
       from: "Portfolio Contact <onboarding@resend.dev>",
       to: [siteConfig.email],
