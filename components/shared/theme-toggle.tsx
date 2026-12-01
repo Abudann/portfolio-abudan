@@ -7,38 +7,36 @@ import { Moon, Sun } from "lucide-react";
 const emptySubscribe = () => () => {};
 
 export function ThemeToggle() {
-  const { theme, setTheme } = useTheme();
-  const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+  const { resolvedTheme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  );
 
   if (!mounted) {
     return (
       <button
-        className="flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--glass-bg)] backdrop-blur-sm"
+        type="button"
+        className="border-border-default bg-surface flex h-9 w-9 items-center justify-center rounded-[6px] border"
         aria-label="Toggle theme"
       >
-        <span className="h-5 w-5" />
+        <span className="h-4 w-4" />
       </button>
     );
   }
 
-  const isDark = theme === "dark";
+  const isDark = resolvedTheme === "dark";
 
   return (
     <button
+      type="button"
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="group hover:shadow-soft relative flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--glass-bg)] backdrop-blur-sm transition-all duration-300 hover:border-[var(--border-hover)]"
-      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className="border-border-default bg-surface text-ink-primary hover:border-border-strong hover:bg-subtle/60 relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] border transition-colors duration-200"
+      aria-label={isDark ? "Beralih ke mode terang" : "Beralih ke mode gelap"}
+      title={isDark ? "Mode terang" : "Mode gelap"}
     >
-      <Sun
-        className={`absolute h-5 w-5 transition-all duration-300 ${
-          isDark ? "scale-0 rotate-90 opacity-0" : "scale-100 rotate-0 text-amber-500 opacity-100"
-        }`}
-      />
-      <Moon
-        className={`absolute h-5 w-5 transition-all duration-300 ${
-          isDark ? "text-accent-400 scale-100 rotate-0 opacity-100" : "scale-0 -rotate-90 opacity-0"
-        }`}
-      />
+      {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
     </button>
   );
 }

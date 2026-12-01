@@ -1,23 +1,20 @@
 interface SectionHeadingProps {
+  eyebrow: string;
   title: string;
   subtitle?: string;
-  align?: "left" | "center";
 }
 
-export function SectionHeading({ title, subtitle, align = "center" }: SectionHeadingProps) {
+export function SectionHeading({ eyebrow, title, subtitle }: SectionHeadingProps) {
   return (
-    <div className={`mb-12 md:mb-16 ${align === "center" ? "text-center" : "text-left"}`}>
-      <h2 className="font-heading text-3xl font-bold tracking-tight text-[var(--foreground)] md:text-4xl">
+    <div className="mb-10 md:mb-12">
+      <p className="text-accent-highlight font-mono text-xs font-medium tracking-[0.06em] uppercase">
+        {eyebrow}
+      </p>
+      <h2 className="text-ink-primary mt-2.5 max-w-3xl text-3xl leading-[1.16] font-semibold tracking-[-0.02em] md:text-[34px]">
         {title}
       </h2>
-
-      {/* Accent underline */}
-      <div className={`mt-4 flex ${align === "center" ? "justify-center" : "justify-start"}`}>
-        <div className="from-accent-400 to-accent-500 h-1 w-16 rounded-full bg-gradient-to-r" />
-      </div>
-
       {subtitle && (
-        <p className="mx-auto mt-4 max-w-2xl text-base text-[var(--foreground-secondary)] md:text-lg">
+        <p className="text-ink-secondary mt-3 max-w-2xl text-base leading-[1.6] md:text-[17px]">
           {subtitle}
         </p>
       )}

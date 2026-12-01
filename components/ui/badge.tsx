@@ -2,23 +2,22 @@ import { cn } from "@/lib/utils";
 
 interface BadgeProps {
   children: React.ReactNode;
-  variant?: "default" | "accent" | "success" | "outline";
+  variant?: "default" | "highlight" | "outline";
   className?: string;
 }
 
 export function Badge({ children, variant = "default", className }: BadgeProps) {
   const variants = {
-    default:
-      "bg-[var(--background-secondary)] text-[var(--foreground-secondary)] border border-[var(--border)]",
-    accent: "bg-accent-400/10 text-accent-400 border border-accent-400/20",
-    success: "bg-success/10 text-success border border-success/20",
-    outline: "border border-[var(--border)] text-[var(--foreground-muted)]",
+    default: "border border-border-default bg-subtle text-ink-secondary",
+    highlight:
+      "border border-accent-highlight/40 bg-accent-highlight-soft text-accent-highlight font-medium",
+    outline: "border border-border-default bg-surface text-ink-muted",
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors",
+        "inline-flex items-center gap-1.5 rounded-[4px] px-2.5 py-1 font-mono text-xs leading-tight",
         variants[variant],
         className
       )}

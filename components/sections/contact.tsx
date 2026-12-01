@@ -1,36 +1,64 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import dynamic from "next/dynamic";
-import { Send, MapPin, Mail, Loader2, CheckCircle2 } from "lucide-react";
-import { SectionHeading } from "@/components/shared/section-heading";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/lib/utils";
-import { LinkedInIcon, WhatsAppIcon, GitHubIcon } from "@/components/ui/icons";
-
 
 const DynamicTurnstile = dynamic(
   () => import("@marsidev/react-turnstile").then((mod) => mod.Turnstile),
   { ssr: false }
 );
 
+const directChannels = [
+  {
+    label: "EMAIL",
+    value: siteConfig.email,
+    href: siteConfig.social.email,
+    external: false,
+  },
+  {
+    label: "WHATSAPP",
+    value: `${siteConfig.phoneDisplay} · Chat Langsung`,
+    href: siteConfig.social.whatsapp,
+    external: true,
+  },
+  {
+    label: "GITHUB",
+    value: "github.com/Abudann",
+    href: siteConfig.social.github,
+    external: true,
+  },
+  {
+    label: "LINKEDIN",
+    value: "linkedin.com/in/abudan",
+    href: siteConfig.social.linkedin,
+    external: true,
+  },
+  {
+    label: "RESUME",
+    value: "Unduh CV (PDF)",
+    href: "/cv/Abudan_CV.pdf",
+    external: false,
+    download: true,
+  },
+];
+
 export function Contact() {
-  const prefersReducedMotion = useReducedMotion();
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
   const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
-  if (!turnstileSiteKey) {
-    console.warn("NEXT_PUBLIC_TURNSTILE_SITE_KEY is not configured — captcha will not work.");
-  }
-
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setErrorMessage(null);
+
     if (!token) {
-      alert("Please complete the captcha.");
+      setErrorMessage("Mohon selesaikan verifikasi keamanan Cloudflare Turnstile terlebih dahulu.");
       return;
     }
 
@@ -54,134 +82,78 @@ export function Contact() {
       if (!res.ok) throw new Error("Failed to send message");
 
       setStatus("success");
+      setToken(null);
       formRef.current?.reset();
     } catch (err) {
       console.error(err);
       setStatus("error");
+      setErrorMessage("Gagal mengirim pesan. Silakan coba lagi atau hubungi lewat email/WhatsApp.");
     }
   };
 
-  const fadeInUpProps = {
-    initial: { opacity: 0, y: 24 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, margin: "-80px" as const },
-    transition: { duration: 0.5, ease: "easeOut" as const },
-  };
-
   return (
-    <section id="contact" className="bg-[var(--background)] py-24">
-      <div className="section-container max-w-5xl">
-        <SectionHeading
-          title="Get in Touch"
-          subtitle="Punya proyek menarik, pertanyaan, atau sekadar ingin menyapa? Jangan ragu untuk menghubungi saya."
-        />
-
-        <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-          {/* Contact Info */}
-          <motion.div {...(prefersReducedMotion ? {} : fadeInUpProps)}>
-            <h3 className="font-heading mb-6 text-2xl font-bold text-[var(--foreground)]">
-              Mari Berkolaborasi
-            </h3>
-            <p className="mb-8 leading-relaxed text-[var(--foreground-secondary)]">
-              Saya selalu terbuka untuk mendiskusikan peluang proyek web development, kolaborasi,
-              atau peran fullstack developer. Hubungi saya melalui form di samping atau langsung
-              lewat kontak di bawah.
+    <section id="contact" className="bg-canvas py-20 md:py-24">
+      <div className="section-container">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Left: Hybrid Pitch + Direct Contact Rows */}
+          <div className="lg:col-span-5">
+            <p className="text-accent-highlight font-mono text-xs font-medium tracking-[0.06em] uppercase">
+              05 / Contact
+            </p>
+            <h2 className="text-ink-primary mt-2.5 text-3xl leading-[1.16] font-semibold tracking-[-0.02em] md:text-[34px]">
+              Mari bangun sesuatu yang solid bersama.
+            </h2>
+            <p className="text-ink-secondary mt-4 text-sm leading-[1.7] md:text-[15px]">
+              Sedang mencari Full-Stack atau Flutter Engineer untuk tim Anda, atau butuh partner
+              membangun produk web/mobile dari nol hingga rilis? Kirim pesan lewat form di samping
+              atau hubungi langsung.
             </p>
 
-            <div className="space-y-6">
-              <a
-                href={`mailto:${siteConfig.email}`}
-                className="group hover:text-accent-400 flex items-center gap-4 text-[var(--foreground-secondary)] transition-colors"
-              >
-                <div className="group-hover:bg-accent-400/10 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--background-secondary)] transition-colors">
-                  <Mail className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-[var(--foreground)]">Email</p>
-                  <p className="text-sm">{siteConfig.email}</p>
-                </div>
-              </a>
-
-              <a
-                href={siteConfig.social.whatsapp}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group hover:text-success flex items-center gap-4 text-[var(--foreground-secondary)] transition-colors"
-              >
-                <div className="group-hover:bg-success/10 flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--background-secondary)] transition-colors">
-                  <WhatsAppIcon className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-[var(--foreground)]">WhatsApp</p>
-                  <p className="text-sm">Klik untuk chat</p>
-                </div>
-              </a>
-
-              <div className="group flex items-center gap-4 text-[var(--foreground-secondary)]">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--background-secondary)]">
-                  <MapPin className="h-5 w-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-[var(--foreground)]">Lokasi</p>
-                  <p className="text-sm">{siteConfig.location}</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Social Links */}
-            <div className="mt-12">
-              <h4 className="mb-4 text-sm font-semibold tracking-wider text-[var(--foreground-muted)] uppercase">
-                Social Media
-              </h4>
-              <div className="flex gap-4">
+            <div className="border-border-default divide-border-default mt-8 divide-y border-t border-b">
+              {directChannels.map((channel) => (
                 <a
-                  href={siteConfig.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:border-accent-400 hover:text-accent-400 hover:bg-accent-400/5 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--foreground-secondary)] transition-all"
-                  aria-label="GitHub"
+                  key={channel.label}
+                  href={channel.href}
+                  target={channel.external ? "_blank" : undefined}
+                  rel={channel.external ? "noopener noreferrer" : undefined}
+                  download={channel.download}
+                  className="group flex items-center justify-between gap-4 py-3.5 transition-colors"
                 >
-                  <GitHubIcon className="h-4 w-4" />
+                  <span className="text-ink-muted font-mono text-[11px] font-medium tracking-[0.06em] uppercase">
+                    {channel.label}
+                  </span>
+                  <span className="text-ink-primary group-hover:text-accent-highlight inline-flex items-center gap-1.5 text-[13px] font-medium transition-colors">
+                    {channel.value}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
                 </a>
-                <a
-                  href={siteConfig.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:border-accent-400 hover:text-accent-400 hover:bg-accent-400/5 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--foreground-secondary)] transition-all"
-                  aria-label="LinkedIn"
-                >
-                  <LinkedInIcon className="h-4 w-4" />
-                </a>
-              </div>
+              ))}
             </div>
-          </motion.div>
+          </div>
 
-          {/* Contact Form */}
-          <motion.div
-            {...(prefersReducedMotion ? {} : fadeInUpProps)}
-            className="glass rounded-2xl p-6 md:p-8"
-          >
+          {/* Right: Clean Paper Contact Form (Swiss 6px controls, zero glassmorphism) */}
+          <div className="border-border-default bg-surface rounded-[10px] border p-6 md:p-8 lg:col-span-7">
             {status === "success" ? (
-              <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-                <div className="bg-success/10 mb-4 flex h-16 w-16 items-center justify-center rounded-full">
-                  <CheckCircle2 className="text-success h-8 w-8" />
+              <div className="flex h-full min-h-[360px] flex-col items-center justify-center text-center">
+                <div className="border-border-default bg-subtle mb-4 flex h-12 w-12 items-center justify-center rounded-[6px] border">
+                  <CheckCircle2 className="text-status-available h-6 w-6" />
                 </div>
-                <h3 className="font-heading mb-2 text-2xl font-bold text-[var(--foreground)]">
-                  Pesan Terkirim!
+                <h3 className="text-ink-primary text-xl font-semibold tracking-[-0.015em]">
+                  Pesan Terkirim
                 </h3>
-                <p className="mb-6 text-[var(--foreground-secondary)]">
+                <p className="text-ink-secondary mt-2 mb-6 max-w-sm text-sm leading-relaxed">
                   Terima kasih telah menghubungi. Saya akan membalas pesan Anda secepatnya.
                 </p>
-                <Button variant="outline" onClick={() => setStatus("idle")}>
-                  Kirim Pesan Lagi
+                <Button variant="secondary" size="sm" onClick={() => setStatus("idle")}>
+                  Kirim Pesan Lainnya
                 </Button>
               </div>
             ) : (
-              <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-5">
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="name" className="text-sm font-medium text-[var(--foreground)]">
-                      Nama <span className="text-error">*</span>
+              <form ref={formRef} onSubmit={handleSubmit} className="space-y-4">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <label htmlFor="name" className="text-ink-primary block text-[13px] font-medium">
+                      Nama <span className="text-accent-highlight">*</span>
                     </label>
                     <input
                       type="text"
@@ -189,13 +161,17 @@ export function Contact() {
                       name="name"
                       autoComplete="name"
                       required
-                      className="focus:border-accent-400 focus:ring-accent-400 rounded-xl border border-[var(--border)] bg-[var(--background-secondary)] px-4 py-3 text-sm text-[var(--foreground)] transition-colors focus:ring-1 focus:outline-none"
-                      placeholder="Nama Anda"
+                      placeholder="Nama lengkap atau perusahaan"
+                      className="border-border-default bg-canvas text-ink-primary placeholder:text-ink-muted focus:border-accent-primary h-11 w-full rounded-[6px] border px-3.5 text-sm transition-colors focus:outline-none"
                     />
                   </div>
-                  <div className="flex flex-col gap-1.5">
-                    <label htmlFor="email" className="text-sm font-medium text-[var(--foreground)]">
-                      Email <span className="text-error">*</span>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="email"
+                      className="text-ink-primary block text-[13px] font-medium"
+                    >
+                      Email <span className="text-accent-highlight">*</span>
                     </label>
                     <input
                       type="email"
@@ -203,78 +179,91 @@ export function Contact() {
                       name="email"
                       autoComplete="email"
                       required
-                      className="focus:border-accent-400 focus:ring-accent-400 rounded-xl border border-[var(--border)] bg-[var(--background-secondary)] px-4 py-3 text-sm text-[var(--foreground)] transition-colors focus:ring-1 focus:outline-none"
-                      placeholder="email@anda.com"
+                      placeholder="nama@perusahaan.com"
+                      className="border-border-default bg-canvas text-ink-primary placeholder:text-ink-muted focus:border-accent-primary h-11 w-full rounded-[6px] border px-3.5 text-sm transition-colors focus:outline-none"
                     />
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="subject" className="text-sm font-medium text-[var(--foreground)]">
-                    Subjek <span className="text-error">*</span>
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="subject"
+                    className="text-ink-primary block text-[13px] font-medium"
+                  >
+                    Topik <span className="text-accent-highlight">*</span>
                   </label>
                   <input
                     type="text"
                     id="subject"
                     name="subject"
                     required
-                    className="focus:border-accent-400 focus:ring-accent-400 rounded-xl border border-[var(--border)] bg-[var(--background-secondary)] px-4 py-3 text-sm text-[var(--foreground)] transition-colors focus:ring-1 focus:outline-none"
-                    placeholder="Subjek Pesan"
+                    placeholder="Peluang Full-Time / Proyek Freelance / Kolaborasi"
+                    className="border-border-default bg-canvas text-ink-primary placeholder:text-ink-muted focus:border-accent-primary h-11 w-full rounded-[6px] border px-3.5 text-sm transition-colors focus:outline-none"
                   />
                 </div>
 
-                <div className="flex flex-col gap-1.5">
-                  <label htmlFor="message" className="text-sm font-medium text-[var(--foreground)]">
-                    Pesan <span className="text-error">*</span>
+                <div className="space-y-1.5">
+                  <label
+                    htmlFor="message"
+                    className="text-ink-primary block text-[13px] font-medium"
+                  >
+                    Pesan <span className="text-accent-highlight">*</span>
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     required
                     rows={5}
-                    className="focus:border-accent-400 focus:ring-accent-400 resize-y rounded-xl border border-[var(--border)] bg-[var(--background-secondary)] px-4 py-3 text-sm text-[var(--foreground)] transition-colors focus:ring-1 focus:outline-none"
-                    placeholder="Tulis pesan Anda di sini..."
+                    placeholder="Ceritakan singkat kebutuhan peran atau proyek yang ingin didiskusikan..."
+                    className="border-border-default bg-canvas text-ink-primary placeholder:text-ink-muted focus:border-accent-primary w-full resize-y rounded-[6px] border px-3.5 py-3 text-sm transition-colors focus:outline-none"
                   />
                 </div>
 
-                {/* Cloudflare Turnstile */}
-                <div className="mt-2 flex justify-center overflow-hidden sm:justify-start">
-                  <DynamicTurnstile
-                    siteKey={turnstileSiteKey}
-                    onSuccess={setToken}
-                    options={{
-                      theme: "auto",
-                    }}
-                  />
-                </div>
+                {turnstileSiteKey ? (
+                  <div className="pt-1">
+                    <DynamicTurnstile
+                      siteKey={turnstileSiteKey}
+                      onSuccess={(t) => {
+                        setToken(t);
+                        setErrorMessage(null);
+                      }}
+                      options={{ theme: "auto" }}
+                    />
+                  </div>
+                ) : null}
 
-                {status === "error" && (
-                  <p className="text-error mt-2 text-sm font-medium">
-                    Gagal mengirim pesan. Silakan coba lagi atau hubungi via email/WhatsApp.
+                {errorMessage && (
+                  <p role="alert" className="text-error text-xs font-medium">
+                    {errorMessage}
                   </p>
                 )}
 
-                <Button
-                  type="submit"
-                  variant="primary"
-                  className="mt-4 w-full"
-                  disabled={status === "loading" || !token}
-                >
-                  {status === "loading" ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Mengirim...
-                    </>
-                  ) : (
-                    <>
-                      <Send className="h-4 w-4" />
-                      Kirim Pesan
-                    </>
-                  )}
-                </Button>
+                <div className="border-border-default flex flex-col justify-between gap-4 border-t pt-4 sm:flex-row sm:items-center">
+                  <span className="text-ink-muted font-mono text-xs">
+                    Protected by Cloudflare Turnstile
+                  </span>
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="md"
+                    disabled={status === "loading" || !token}
+                  >
+                    {status === "loading" ? (
+                      <>
+                        <Loader2 className="h-4 w-4 animate-spin" />
+                        Mengirim...
+                      </>
+                    ) : (
+                      <>
+                        Kirim Pesan
+                        <ArrowRight className="h-4 w-4" />
+                      </>
+                    )}
+                  </Button>
+                </div>
               </form>
             )}
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

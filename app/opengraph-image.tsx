@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/utils";
 
 export const runtime = "edge";
-export const alt = "Abudan — Full-Stack Developer & AI-Assisted Engineer Portfolio";
+export const alt = "Abudan — Full-Stack Web & Mobile Engineer Portfolio";
 export const size = {
   width: 1200,
   height: 630,
@@ -17,58 +17,67 @@ export default async function Image() {
         width: "100%",
         display: "flex",
         flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: "#0b1120", // navy-950
-        backgroundImage: "linear-gradient(to bottom right, #0b1120, #0f172a, #1e293b)",
-        color: "#f8fafc", // foreground
+        justifyContent: "space-between",
+        backgroundColor: "#F6F3EC",
+        color: "#16211B",
+        padding: "64px 72px",
+        border: "12px solid #FFFDF9",
       }}
     >
       <div
         style={{
           display: "flex",
-          flexDirection: "column",
+          justifyContent: "space-between",
           alignItems: "center",
-          justifyContent: "center",
-          padding: "40px 80px",
-          textAlign: "center",
-          gap: "24px",
+          fontSize: "20px",
+          letterSpacing: "0.08em",
+          color: "#B84E27",
+          textTransform: "uppercase",
         }}
       >
+        <span>PORTFOLIO · JAKARTA, INDONESIA</span>
+        <span style={{ color: "#1F6E4A" }}>OPEN FOR FULL-TIME &amp; FREELANCE</span>
+      </div>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
         <div
           style={{
-            fontSize: "72px",
-            fontWeight: 800,
-            letterSpacing: "-0.05em",
-            lineHeight: 1.1,
-            color: "#f8fafc",
+            fontSize: "68px",
+            fontWeight: 700,
+            letterSpacing: "-0.03em",
+            lineHeight: 1.08,
+            color: "#16211B",
           }}
         >
-          {siteConfig.name}
-          <span style={{ color: "#22D3EE" }}>.</span>
+          {siteConfig.name} — Full-Stack Web &amp; Mobile Engineer.
         </div>
 
         <div
           style={{
-            fontSize: "36px",
-            color: "#22D3EE",
-            fontWeight: 600,
+            fontSize: "26px",
+            color: "#4A564E",
+            maxWidth: "920px",
+            lineHeight: 1.45,
           }}
         >
-          {siteConfig.roles.join(" • ")}
+          React, TypeScript, Laravel &amp; Flutter · Automated Testing, CI/CD &amp; AI-Assisted
+          Engineering.
         </div>
+      </div>
 
-        <div
-          style={{
-            fontSize: "24px",
-            color: "#94a3b8",
-            marginTop: "40px",
-            maxWidth: "800px",
-            lineHeight: 1.5,
-          }}
-        >
-          {siteConfig.tagline}
-        </div>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          borderTop: "1px solid #DDD6C8",
+          paddingTop: "24px",
+          fontSize: "20px",
+          color: "#616D65",
+        }}
+      >
+        <span>IEEE YESIST12 Grand Finalist · 94/94 Flutter Tests · Published npm CLI</span>
+        <span style={{ color: "#1D4635", fontWeight: 600 }}>portfolio-abudan.vercel.app</span>
       </div>
     </div>,
     {

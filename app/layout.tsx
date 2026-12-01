@@ -1,42 +1,52 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-sans",
   subsets: ["latin"],
   display: "swap",
   weight: ["400", "500", "600", "700"],
 });
 
-const inter = Inter({
-  variable: "--font-inter",
+const instrumentSerif = Instrument_Serif({
+  variable: "--font-serif",
   subsets: ["latin"],
   display: "swap",
-  weight: ["400", "500", "600", "700"],
+  weight: "400",
+  style: ["normal", "italic"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  display: "swap",
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-abudan.vercel.app"),
   title: {
-    default: "Abudan — Full-Stack Developer & AI-Assisted Engineer",
+    default: "Abudan — Full-Stack Web & Mobile Engineer",
     template: "%s | Abudan",
   },
   description:
-    "Portfolio Abudan — Full-Stack Web & Mobile Developer (React, TypeScript, Node.js, Laravel, Flutter) dengan fokus pada AI-assisted engineering, automated testing, dan CI/CD.",
+    "Portfolio Abudan — Full-Stack Web & Mobile Engineer (React, TypeScript, Node.js, Laravel, Flutter) dengan fokus pada automated testing, CI/CD, dan AI-assisted engineering.",
   keywords: [
     "Abudan",
     "Software Engineer",
-    "Fullstack Web Developer",
+    "Full-Stack Web Developer",
+    "Mobile Developer",
     "AI-Assisted Engineering",
-    "Prompt Engineer",
     "React Developer",
+    "Next.js Developer",
     "TypeScript Developer",
     "Node.js Developer",
     "Laravel Developer",
     "Flutter Developer",
     "CI/CD",
+    "Automated Testing",
     "Portfolio",
     "Jakarta",
     "Indonesia",
@@ -47,17 +57,15 @@ export const metadata: Metadata = {
     type: "website",
     locale: "id_ID",
     siteName: "Abudan Portfolio",
-    title: "Abudan — Full-Stack Developer & AI-Assisted Engineer",
+    title: "Abudan — Full-Stack Web & Mobile Engineer",
     description:
-      "Full-Stack Web & Mobile Developer (React, TypeScript, Node.js, Laravel, Flutter) dengan fokus pada AI-assisted engineering, automated testing, dan CI/CD.",
-    images: [{ url: "/og-default.png", width: 1200, height: 630 }],
+      "Full-Stack Web & Mobile Engineer (React, TypeScript, Node.js, Laravel, Flutter) dengan disiplin automated testing, CI/CD, dan AI-assisted engineering.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Abudan — Full-Stack Developer & AI-Assisted Engineer",
+    title: "Abudan — Full-Stack Web & Mobile Engineer",
     description:
-      "Full-Stack Web & Mobile Developer (React, TypeScript, Node.js, Laravel, Flutter) dengan fokus pada AI-assisted engineering, automated testing, dan CI/CD.",
-    images: ["/og-default.png"],
+      "Full-Stack Web & Mobile Engineer (React, TypeScript, Node.js, Laravel, Flutter) dengan disiplin automated testing, CI/CD, dan AI-assisted engineering.",
   },
   robots: {
     index: true,
@@ -73,14 +81,14 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${spaceGrotesk.variable} ${inter.variable}`}
+      className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col antialiased">
         <ThemeProvider
           attribute="data-theme"
-          defaultTheme="dark"
-          enableSystem
+          defaultTheme="light"
+          enableSystem={false}
           disableTransitionOnChange={false}
         >
           {children}

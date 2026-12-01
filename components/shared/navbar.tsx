@@ -2,39 +2,42 @@
 
 import { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
 import { siteConfig } from "@/lib/utils";
 
 const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
-  { href: "#certificates", label: "Certificates" },
-  { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#work", id: "work", label: "Work" },
+  { href: "/#capabilities", id: "capabilities", label: "Capabilities" },
+  { href: "/#track-record", id: "track-record", label: "Track Record" },
+  { href: "/#about", id: "about", label: "About" },
+  { href: "/#contact", id: "contact", label: "Contact" },
 ];
 
 export function Navbar() {
+  const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
 
-  // Track scroll position for navbar background
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 12);
+      if (window.scrollY < 180) {
+        setActiveSection("");
+      }
     };
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // IntersectionObserver for active section highlighting
   useEffect(() => {
-    const sectionIds = navLinks.map((link) => link.href.replace("#", ""));
-    const observers: IntersectionObserver[] = [];
+    if (pathname !== "/") return;
 
-    sectionIds.forEach((id) => {
+    const observers: IntersectionObserver[] = [];
+    navLinks.forEach(({ id }) => {
       const el = document.getElementById(id);
       if (!el) return;
 
@@ -44,7 +47,7 @@ export function Navbar() {
             setActiveSection(id);
           }
         },
-        { rootMargin: "-40% 0px -55% 0px", threshold: 0 }
+        { rootMargin: "-30% 0px -60% 0px", threshold: 0 }
       );
 
       observer.observe(el);
@@ -52,14 +55,11 @@ export function Navbar() {
     });
 
     return () => observers.forEach((obs) => obs.disconnect());
-  }, []);
+  }, [pathname]);
 
-  // Close mobile menu on Escape
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
-      if (e.key === "Escape" && isOpen) {
-        setIsOpen(false);
-      }
+      if (e.key === "Escape" && isOpen) setIsOpen(false);
     },
     [isOpen]
   );
@@ -69,13 +69,8 @@ export function Navbar() {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [handleKeyDown]);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = isOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -86,118 +81,117 @@ export function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 right-0 left-0 z-40 transition-all duration-300 ${
-          scrolled
-            ? "bg-navbar-bg border-border shadow-soft border-b backdrop-blur-xl"
-            : "bg-transparent"
+        className={`border-border-default fixed top-0 right-0 left-0 z-40 border-b transition-colors duration-200 ${
+          scrolled ? "bg-navbar-bg backdrop-blur-md" : "bg-canvas"
         }`}
       >
-        <nav
-          className="section-container flex h-16 items-center justify-between md:h-18"
-          aria-label="Primary"
-        >
-          {/* Logo / Name */}
-          <Link
-            href="/"
-            className="font-heading text-foreground hover:text-accent-400 text-xl font-bold tracking-tight transition-colors"
-          >
-            {siteConfig.name}
-            <span className="text-accent-400">.</span>
-          </Link>
-
-          {/* Desktop nav links */}
-          <div className="hidden items-center gap-1 md:flex">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`relative rounded-lg px-4 py-2 text-sm font-medium transition-colors duration-200 ${
-                  activeSection === link.href.replace("#", "")
-                    ? "text-accent-400"
-                    : "text-foreground-secondary hover:text-foreground"
-                }`}
-              >
-                {link.label}
-                {/* Active indicator */}
-                {activeSection === link.href.replace("#", "") && (
-                  <span className="bg-accent-400 absolute bottom-0 left-1/2 h-0.5 w-6 -translate-x-1/2 rounded-full" />
-                )}
-              </a>
-            ))}
-
-            <div className="ml-4 flex items-center gap-2">
-              <ThemeToggle />
-              <a
-                href="/cv/Abudan_CV.pdf"
-                download
-                className="bg-accent-400 text-navy-950 hover:bg-accent-300 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition-all duration-200 hover:scale-[1.02] hover:shadow-lg active:scale-[0.98]"
-              >
-                Download CV
-              </a>
-            </div>
+        <nav className="section-container flex h-16 items-center justify-between" aria-label="Primary">
+          {/* Wordmark + Location */}
+          <div className="flex items-center gap-3">
+            <Link
+              href="/"
+              className="text-ink-primary hover:text-accent-highlight text-lg font-bold tracking-[-0.025em] transition-colors"
+            >
+              {siteConfig.name}
+            </Link>
+            <span className="text-ink-muted hidden font-mono text-xs sm:inline">
+              / {siteConfig.shortLocation}
+            </span>
           </div>
 
-          {/* Mobile: theme toggle + hamburger */}
+          {/* Desktop Navigation */}
+          <div className="hidden items-center gap-7 md:flex">
+            {navLinks.map((link) => {
+              const isActive = pathname === "/" && activeSection === link.id;
+              return (
+                <Link
+                  key={link.id}
+                  href={link.href}
+                  className={`text-sm font-medium transition-colors duration-150 ${
+                    isActive
+                      ? "text-ink-primary underline decoration-accent-highlight decoration-2 underline-offset-[6px]"
+                      : "text-ink-secondary hover:text-ink-primary"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+
+            <a
+              href="/cv/Abudan_CV.pdf"
+              download
+              className="text-accent-highlight hover:text-ink-primary inline-flex items-center gap-1 font-mono text-xs font-medium tracking-[0.06em] uppercase transition-colors"
+            >
+              CV
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+
+            <ThemeToggle />
+          </div>
+
+          {/* Mobile Controls */}
           <div className="flex items-center gap-2 md:hidden">
             <ThemeToggle />
             <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="border-border bg-glass-bg hover:border-border-hover flex h-10 w-10 items-center justify-center rounded-xl border backdrop-blur-sm transition-all duration-200"
-              aria-label={isOpen ? "Close navigation menu" : "Open navigation menu"}
+              className="border-border-default bg-surface text-ink-primary hover:border-border-strong flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] border transition-colors"
+              aria-label={isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
               aria-expanded={isOpen}
             >
-              {isOpen ? (
-                <X className="text-foreground h-5 w-5" />
-              ) : (
-                <Menu className="text-foreground h-5 w-5" />
-              )}
+              {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </button>
           </div>
         </nav>
       </header>
 
-      {/* Mobile menu overlay */}
+      {/* Mobile Backdrop */}
       <div
-        className={`fixed inset-0 top-16 z-40 bg-black/50 backdrop-blur-sm transition-opacity duration-300 md:hidden ${
+        className={`fixed inset-0 top-16 z-40 bg-black/45 transition-opacity duration-200 md:hidden ${
           isOpen ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         onClick={closeMobileMenu}
         aria-hidden="true"
       />
 
-      {/* Mobile menu panel */}
+      {/* Mobile Drawer */}
       <div
-        className={`border-border bg-background shadow-elevated fixed top-16 right-0 bottom-0 z-50 w-72 border-l p-6 transition-transform duration-300 ease-out md:hidden ${
+        className={`border-border-default bg-canvas fixed top-16 right-0 bottom-0 z-50 w-72 border-l p-6 transition-transform duration-200 ease-out md:hidden ${
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
         role="dialog"
-        aria-label="Navigation menu"
+        aria-label="Menu navigasi"
       >
-        <div className="flex flex-col gap-2">
-          {navLinks.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              onClick={closeMobileMenu}
-              className={`rounded-xl px-4 py-3 text-base font-medium transition-colors ${
-                activeSection === link.href.replace("#", "")
-                  ? "bg-accent-400/10 text-accent-400"
-                  : "text-foreground-secondary hover:bg-background-secondary hover:text-foreground"
-              }`}
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="flex flex-col gap-1">
+          {navLinks.map((link) => {
+            const isActive = pathname === "/" && activeSection === link.id;
+            return (
+              <Link
+                key={link.id}
+                href={link.href}
+                onClick={closeMobileMenu}
+                className={`rounded-[6px] px-3.5 py-2.5 text-sm font-medium transition-colors ${
+                  isActive
+                    ? "bg-subtle text-ink-primary"
+                    : "text-ink-secondary hover:bg-subtle/60 hover:text-ink-primary"
+                }`}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
 
-        <div className="border-border mt-6 border-t pt-6">
+        <div className="border-border-default mt-6 border-t pt-6">
           <a
             href="/cv/Abudan_CV.pdf"
             download
             onClick={closeMobileMenu}
-            className="bg-accent-400 text-navy-950 hover:bg-accent-300 flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold transition-all duration-200"
+            className="bg-accent-primary text-accent-primary-fg hover:bg-accent-primary-hover flex h-10 w-full items-center justify-center gap-2 rounded-[6px] px-4 text-sm font-medium transition-colors"
           >
-            Download CV
+            Unduh CV (PDF)
+            <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>
       </div>

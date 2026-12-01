@@ -7,12 +7,12 @@ export default function MainLayout({ children }: { children: React.ReactNode }) 
     <>
       <a
         href="#main-content"
-        className="focus:bg-accent-400 focus:text-navy-950 sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-xl focus:px-4 focus:py-2 focus:text-sm focus:font-semibold"
+        className="bg-accent-primary text-accent-primary-fg sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-[6px] focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
       >
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content" role="main" className="flex-1">
+      <main id="main-content" role="main" className="flex-1 pt-16">
         {children}
       </main>
       <Footer />

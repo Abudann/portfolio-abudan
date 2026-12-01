@@ -2,38 +2,42 @@ import { cn } from "@/lib/utils";
 import { type ButtonHTMLAttributes, forwardRef } from "react";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "ghost" | "outline";
+  variant?: "primary" | "secondary" | "ghost";
   size?: "sm" | "md" | "lg";
-  asChild?: boolean;
+}
+
+export function buttonClasses({
+  variant = "primary",
+  size = "md",
+  className,
+}: {
+  variant?: "primary" | "secondary" | "ghost";
+  size?: "sm" | "md" | "lg";
+  className?: string;
+} = {}) {
+  const base =
+    "inline-flex items-center justify-center gap-2 rounded-[6px] font-medium tracking-[-0.005em] transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-highlight disabled:pointer-events-none disabled:opacity-50 cursor-pointer";
+
+  const variants = {
+    primary: "bg-accent-primary text-accent-primary-fg hover:bg-accent-primary-hover",
+    secondary:
+      "border border-border-strong bg-surface text-ink-primary hover:border-ink-primary hover:bg-subtle/60",
+    ghost: "text-ink-secondary hover:bg-subtle hover:text-ink-primary",
+  };
+
+  const sizes = {
+    sm: "h-9 px-3.5 text-sm",
+    md: "h-11 px-5 text-sm",
+    lg: "h-12 px-6 text-[15px]",
+  };
+
+  return cn(base, variants[variant], sizes[size], className);
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, variant = "primary", size = "md", children, ...props }, ref) => {
-    const baseStyles =
-      "inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-400 active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none";
-
-    const variants = {
-      primary: "bg-accent-400 text-navy-950 hover:bg-accent-300 hover:shadow-lg hover:scale-[1.02]",
-      secondary:
-        "border border-[var(--border)] bg-[var(--glass-bg)] text-[var(--foreground)] backdrop-blur-sm hover:border-accent-400 hover:text-accent-400 hover:shadow-soft",
-      ghost:
-        "text-[var(--foreground-secondary)] hover:bg-[var(--background-secondary)] hover:text-[var(--foreground)]",
-      outline:
-        "border border-accent-400/30 text-accent-400 hover:bg-accent-400/10 hover:border-accent-400",
-    };
-
-    const sizes = {
-      sm: "h-9 px-4 text-sm",
-      md: "h-11 px-6 text-sm",
-      lg: "h-12 px-8 text-base",
-    };
-
     return (
-      <button
-        ref={ref}
-        className={cn(baseStyles, variants[variant], sizes[size], className)}
-        {...props}
-      >
+      <button ref={ref} className={buttonClasses({ variant, size, className })} {...props}>
         {children}
       </button>
     );

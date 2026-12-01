@@ -1,84 +1,55 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { useId, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { ProjectCard } from "@/components/ui/project-card";
+import { FlagshipProjectCard, ArchiveProjectCard } from "@/components/ui/project-card";
 import { Project } from "@/lib/mdx";
+import { siteConfig } from "@/lib/utils";
 
 interface ProjectsProps {
   projects: Project[];
 }
 
-const CATEGORIES = ["All", "Web App", "Mobile App", "CLI & AI Tools", "Dashboard", "Marketplace"];
+const CATEGORIES = ["All", "Web App", "Mobile App", "CLI & AI Tools", "Marketplace", "Dashboard"];
 
 export function Projects({ projects }: ProjectsProps) {
   const [activeCategory, setActiveCategory] = useState("All");
-  const prefersReducedMotion = useReducedMotion();
   const tabIdPrefix = useId();
-  const tablistRef = useRef<HTMLDivElement>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
-  const filteredProjects =
+  const flagshipSlugs = new Set<string>(siteConfig.flagshipOrder);
+
+  const flagshipProjects = siteConfig.flagshipOrder
+    .map((slug) => projects.find((p) => p.frontmatter.slug === slug))
+    .filter((p): p is Project => Boolean(p));
+
+  const archiveProjects = projects.filter((p) => !flagshipSlugs.has(p.frontmatter.slug));
+
+  const displayedArchive =
     activeCategory === "All"
-      ? projects
+      ? archiveProjects
       : projects.filter((p) => p.frontmatter.category === activeCategory);
 
   const activeIndex = CATEGORIES.indexOf(activeCategory);
   const activeTabId = `${tabIdPrefix}-tab-${activeIndex}`;
 
-  // Fallback edge fade hints when CSS scroll-driven animations are not supported
-  useEffect(() => {
-    const scroller = tablistRef.current;
-    if (!scroller) return;
-    if (typeof CSS !== "undefined" && CSS.supports("animation-timeline", "scroll(self inline)")) {
-      return;
-    }
-
-    const first = scroller.firstElementChild;
-    const last = scroller.lastElementChild;
-    if (!first || !last) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const { target, intersectionRatio } of entries) {
-          scroller.classList.toggle(
-            target === first ? "more-start" : "more-end",
-            intersectionRatio < 1
-          );
-        }
-      },
-      { root: scroller, threshold: 1, rootMargin: "1px" }
-    );
-
-    observer.observe(first);
-    observer.observe(last);
-    return () => observer.disconnect();
-  }, []);
-
   const selectCategory = (index: number, shouldFocus = false) => {
-    const category = CATEGORIES[index];
-    setActiveCategory(category);
+    setActiveCategory(CATEGORIES[index]);
     const targetTab = tabRefs.current[index];
     if (targetTab) {
       targetTab.scrollIntoView({ block: "nearest", inline: "nearest" });
-      if (shouldFocus) {
-        targetTab.focus();
-      }
+      if (shouldFocus) targetTab.focus();
     }
   };
 
   const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null;
-    if (e.key === "ArrowRight") {
-      nextIndex = (index + 1) % CATEGORIES.length;
-    } else if (e.key === "ArrowLeft") {
-      nextIndex = (index - 1 + CATEGORIES.length) % CATEGORIES.length;
-    } else if (e.key === "Home") {
-      nextIndex = 0;
-    } else if (e.key === "End") {
-      nextIndex = CATEGORIES.length - 1;
-    }
+    if (e.key === "ArrowRight") nextIndex = (index + 1) % CATEGORIES.length;
+    else if (e.key === "ArrowLeft") nextIndex = (index - 1 + CATEGORIES.length) % CATEGORIES.length;
+    else if (e.key === "Home") nextIndex = 0;
+    else if (e.key === "End") nextIndex = CATEGORIES.length - 1;
 
     if (nextIndex !== null) {
       e.preventDefault();
@@ -86,86 +57,122 @@ export function Projects({ projects }: ProjectsProps) {
     }
   };
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.08 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-  };
+  const primaryArchiveCards =
+    activeCategory === "All" ? displayedArchive.slice(0, 3) : displayedArchive;
+  const compactArchiveItems = activeCategory === "All" ? displayedArchive.slice(3) : [];
 
   return (
-    <section id="projects" className="py-24">
+    <section id="work" className="bg-canvas py-20 md:py-24">
       <div className="section-container">
         <SectionHeading
-          title="Featured Projects"
-          subtitle="Studi kasus pilihan dari aplikasi web, mobile, open-source CLI, dan AI workflow yang saya bangun hingga rilis."
+          eyebrow="01 / Selected Work"
+          title="Karya Pilihan & Studi Kasus"
+          subtitle="Empat studi kasus unggulan dengan bukti teknis nyata, diikuti arsip proyek lengkap lintas web, mobile, dan tools."
         />
 
-        {/* Single-row scrollable filter tabs */}
-        <div className="mb-10 flex justify-center">
-          <div
-            ref={tablistRef}
-            className="tablist-scroller max-w-full items-center gap-2 pb-1.5"
-            role="tablist"
-            aria-label="Filter projects by category"
-          >
-            {CATEGORIES.map((category, index) => {
-              const isActive = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  ref={(el) => {
-                    tabRefs.current[index] = el;
-                  }}
-                  type="button"
-                  id={`${tabIdPrefix}-tab-${index}`}
-                  role="tab"
-                  aria-selected={isActive}
-                  tabIndex={isActive ? 0 : -1}
-                  onClick={() => selectCategory(index)}
-                  onKeyDown={(e) => handleTabKeyDown(e, index)}
-                  className="project-tab focus-visible:outline-accent-400 rounded-full bg-[var(--background-secondary)] px-5 py-2.5 text-sm font-medium text-[var(--foreground-secondary)] transition-colors duration-200 hover:bg-[var(--border-hover)] hover:text-[var(--foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 aria-selected:bg-accent-400/15 aria-selected:text-accent-400"
-                >
-                  {category}
-                </button>
-              );
-            })}
-          </div>
+        {/* Tier 1: Flagship Case Studies */}
+        <div className="space-y-6">
+          {flagshipProjects.map((project, index) => (
+            <FlagshipProjectCard key={project.frontmatter.slug} project={project} index={index} />
+          ))}
         </div>
 
-        {/* Project Grid */}
-        <motion.div
-          id="project-grid"
-          role="tabpanel"
-          aria-labelledby={activeTabId}
-          key={activeCategory}
-          variants={prefersReducedMotion ? undefined : containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-        >
-          {filteredProjects.map((project) => (
-            <motion.div
-              key={project.frontmatter.slug}
-              variants={prefersReducedMotion ? undefined : itemVariants}
-              className="relative"
-            >
-              <ProjectCard project={project} />
-            </motion.div>
-          ))}
+        {/* Tier 2: Archive Filter & Compact Grid */}
+        <div className="mt-16">
+          <div className="border-border-default mb-7 flex flex-col justify-between gap-4 border-b pb-3 sm:flex-row sm:items-end">
+            <p className="text-ink-muted font-mono text-xs font-medium tracking-[0.06em] uppercase">
+              {activeCategory === "All"
+                ? `Arsip Proyek Lainnya (${archiveProjects.length})`
+                : `Filter: ${activeCategory} (${displayedArchive.length})`}
+            </p>
 
-          {filteredProjects.length === 0 && (
-            <div className="col-span-full py-12 text-center text-[var(--foreground-muted)]">
-              Tidak ada project di kategori ini.
+            <div
+              className="tablist-scroller flex items-center gap-5"
+              role="tablist"
+              aria-label="Filter proyek berdasarkan kategori"
+            >
+              {CATEGORIES.map((category, index) => {
+                const isActive = activeCategory === category;
+                const label = category === "All" ? `All (${projects.length})` : category;
+                return (
+                  <button
+                    key={category}
+                    ref={(el) => {
+                      tabRefs.current[index] = el;
+                    }}
+                    type="button"
+                    id={`${tabIdPrefix}-tab-${index}`}
+                    role="tab"
+                    aria-selected={isActive}
+                    tabIndex={isActive ? 0 : -1}
+                    onClick={() => selectCategory(index)}
+                    onKeyDown={(e) => handleTabKeyDown(e, index)}
+                    className={`project-tab cursor-pointer pb-2 font-mono text-xs transition-colors ${
+                      isActive
+                        ? "text-ink-primary font-medium"
+                        : "text-ink-muted hover:text-ink-primary"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            id="project-archive-grid"
+            role="tabpanel"
+            aria-labelledby={activeTabId}
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {primaryArchiveCards.map((project) => (
+              <ArchiveProjectCard key={project.frontmatter.slug} project={project} />
+            ))}
+
+            {primaryArchiveCards.length === 0 && (
+              <p className="text-ink-muted col-span-full py-10 text-center font-mono text-sm">
+                Belum ada proyek pada kategori ini.
+              </p>
+            )}
+          </div>
+
+          {/* Remaining compact archive links when viewing default All */}
+          {compactArchiveItems.length > 0 && (
+            <div className="border-border-default bg-surface mt-6 flex flex-col justify-between gap-3 rounded-[6px] border px-5 py-4 sm:flex-row sm:items-center">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-xs">
+                <span className="text-ink-muted uppercase">
+                  +{compactArchiveItems.length} Arsip Lainnya:
+                </span>
+                {compactArchiveItems.map((proj, idx) => (
+                  <span key={proj.frontmatter.slug} className="inline-flex items-center gap-3">
+                    <Link
+                      href={`/projects/${proj.frontmatter.slug}`}
+                      className="text-ink-primary hover:text-accent-highlight underline decoration-border-strong underline-offset-4 transition-colors"
+                    >
+                      {proj.frontmatter.title} ({proj.frontmatter.techStack.slice(0, 2).join(" · ")})
+                    </Link>
+                    {idx < compactArchiveItems.length - 1 && (
+                      <span className="text-ink-muted" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+                  </span>
+                ))}
+              </div>
+
+              <a
+                href={siteConfig.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent-highlight hover:text-ink-primary inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium transition-colors"
+              >
+                Lihat Semua di GitHub
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
             </div>
           )}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
