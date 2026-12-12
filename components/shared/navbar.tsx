@@ -5,21 +5,31 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
-import { siteConfig } from "@/lib/utils";
+import { LanguageToggle } from "./language-toggle";
+import { useLanguage } from "./language-provider";
+import { getDictionary } from "@/lib/i18n";
+import { getCvFilename, getCvUrl, siteConfig } from "@/lib/utils";
 
-const navLinks = [
-  { href: "/#work", id: "work", label: "Work" },
-  { href: "/#capabilities", id: "capabilities", label: "Capabilities" },
-  { href: "/#track-record", id: "track-record", label: "Track Record" },
-  { href: "/#about", id: "about", label: "About" },
-  { href: "/#contact", id: "contact", label: "Contact" },
-];
+const NAV_SECTION_IDS = ["work", "capabilities", "track-record", "about", "contact"] as const;
 
 export function Navbar() {
   const pathname = usePathname();
+  const { locale } = useLanguage();
+  const dict = getDictionary(locale);
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("");
+
+  const navLinks = [
+    { href: "/#work", id: "work", label: dict.nav.work },
+    { href: "/#capabilities", id: "capabilities", label: dict.nav.capabilities },
+    { href: "/#track-record", id: "track-record", label: dict.nav.trackRecord },
+    { href: "/#about", id: "about", label: dict.nav.about },
+    { href: "/#contact", id: "contact", label: dict.nav.contact },
+  ];
+
+  const cvHref = getCvUrl(locale);
+  const cvFilename = getCvFilename(locale);
 
   useEffect(() => {
     const onScroll = () => {
@@ -37,7 +47,7 @@ export function Navbar() {
     if (pathname !== "/") return;
 
     const observers: IntersectionObserver[] = [];
-    navLinks.forEach(({ id }) => {
+    NAV_SECTION_IDS.forEach((id) => {
       const el = document.getElementById(id);
       if (!el) return;
 
@@ -85,7 +95,10 @@ export function Navbar() {
           scrolled ? "bg-navbar-bg backdrop-blur-md" : "bg-canvas"
         }`}
       >
-        <nav className="section-container flex h-16 items-center justify-between" aria-label="Primary">
+        <nav
+          className="section-container flex h-16 items-center justify-between"
+          aria-label="Primary"
+        >
           {/* Wordmark + Location */}
           <div className="flex items-center gap-3">
             <Link
@@ -100,7 +113,7 @@ export function Navbar() {
           </div>
 
           {/* Desktop Navigation */}
-          <div className="hidden items-center gap-7 md:flex">
+          <div className="hidden items-center gap-6 md:flex">
             {navLinks.map((link) => {
               const isActive = pathname === "/" && activeSection === link.id;
               return (
@@ -109,7 +122,7 @@ export function Navbar() {
                   href={link.href}
                   className={`text-sm font-medium transition-colors duration-150 ${
                     isActive
-                      ? "text-ink-primary underline decoration-accent-highlight decoration-2 underline-offset-[6px]"
+                      ? "text-ink-primary decoration-accent-highlight underline decoration-2 underline-offset-[6px]"
                       : "text-ink-secondary hover:text-ink-primary"
                   }`}
                 >
@@ -119,25 +132,29 @@ export function Navbar() {
             })}
 
             <a
-              href="/cv/Abudan_CV.pdf"
-              download
+              href={cvHref}
+              download={cvFilename}
               className="text-accent-highlight hover:text-ink-primary inline-flex items-center gap-1 font-mono text-xs font-medium tracking-[0.06em] uppercase transition-colors"
             >
-              CV
+              {dict.common.cvNavLabel}
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
 
-            <ThemeToggle />
+            <div className="flex items-center gap-2">
+              <LanguageToggle />
+              <ThemeToggle />
+            </div>
           </div>
 
           {/* Mobile Controls */}
           <div className="flex items-center gap-2 md:hidden">
+            <LanguageToggle />
             <ThemeToggle />
             <button
               type="button"
               onClick={() => setIsOpen(!isOpen)}
               className="border-border-default bg-surface text-ink-primary hover:border-border-strong flex h-9 w-9 cursor-pointer items-center justify-center rounded-[6px] border transition-colors"
-              aria-label={isOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
+              aria-label={isOpen ? dict.common.closeMenu : dict.common.openMenu}
               aria-expanded={isOpen}
             >
               {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -161,7 +178,7 @@ export function Navbar() {
           isOpen ? "translate-x-0" : "translate-x-full"
         }`}
         role="dialog"
-        aria-label="Menu navigasi"
+        aria-label={dict.common.navMenuLabel}
       >
         <div className="flex flex-col gap-1">
           {navLinks.map((link) => {
@@ -185,12 +202,12 @@ export function Navbar() {
 
         <div className="border-border-default mt-6 border-t pt-6">
           <a
-            href="/cv/Abudan_CV.pdf"
-            download
+            href={cvHref}
+            download={cvFilename}
             onClick={closeMobileMenu}
             className="bg-accent-primary text-accent-primary-fg hover:bg-accent-primary-hover flex h-10 w-full items-center justify-center gap-2 rounded-[6px] px-4 text-sm font-medium transition-colors"
           >
-            Unduh CV (PDF)
+            {dict.common.downloadCv}
             <ArrowUpRight className="h-4 w-4" />
           </a>
         </div>

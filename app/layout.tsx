@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/shared/theme-provider";
+import { LanguageProvider } from "@/components/shared/language-provider";
+import { SITE_URL, siteConfig } from "@/lib/utils";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -26,13 +28,15 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://portfolio-abudan.vercel.app"),
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "/",
+  },
   title: {
     default: "Abudan — Full-Stack Web & Mobile Engineer",
     template: "%s | Abudan",
   },
-  description:
-    "Portfolio Abudan — Full-Stack Web & Mobile Engineer (React, TypeScript, Node.js, Laravel, Flutter) dengan fokus pada automated testing, CI/CD, dan AI-assisted engineering.",
+  description: siteConfig.description,
   keywords: [
     "Abudan",
     "Software Engineer",
@@ -51,26 +55,82 @@ export const metadata: Metadata = {
     "Jakarta",
     "Indonesia",
   ],
-  authors: [{ name: "Abudan" }],
-  creator: "Abudan",
+  authors: [{ name: siteConfig.name, url: SITE_URL }],
+  creator: siteConfig.name,
   openGraph: {
     type: "website",
-    locale: "id_ID",
+    url: SITE_URL,
+    locale: "en_US",
+    alternateLocale: ["id_ID"],
     siteName: "Abudan Portfolio",
     title: "Abudan — Full-Stack Web & Mobile Engineer",
-    description:
-      "Full-Stack Web & Mobile Engineer (React, TypeScript, Node.js, Laravel, Flutter) dengan disiplin automated testing, CI/CD, dan AI-assisted engineering.",
+    description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
     title: "Abudan — Full-Stack Web & Mobile Engineer",
-    description:
-      "Full-Stack Web & Mobile Engineer (React, TypeScript, Node.js, Laravel, Flutter) dengan disiplin automated testing, CI/CD, dan AI-assisted engineering.",
+    description: siteConfig.description,
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: siteConfig.name,
+      url: SITE_URL,
+      image: `${SITE_URL}/images/abudan-formal.png`,
+      jobTitle: "Full-Stack Web & Mobile Engineer",
+      description: siteConfig.description,
+      email: `mailto:${siteConfig.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Jakarta",
+        addressCountry: "ID",
+      },
+      alumniOf: [
+        {
+          "@type": "CollegeOrUniversity",
+          name: "Universitas Nusa Mandiri",
+        },
+        {
+          "@type": "EducationalOrganization",
+          name: "SMK Jakarta Timur 1",
+        },
+      ],
+      knowsAbout: [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "Node.js",
+        "Laravel",
+        "Flutter",
+        "Dart",
+        "Automated Testing",
+        "CI/CD",
+        "Docker",
+        "AI-Assisted Engineering",
+      ],
+      sameAs: [siteConfig.social.github, siteConfig.social.linkedin],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Abudan — Full-Stack Web & Mobile Engineer",
+      description: siteConfig.description,
+      inLanguage: ["en", "id"],
+      author: {
+        "@id": `${SITE_URL}/#person`,
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -80,18 +140,24 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="id"
+      lang="en"
       className={`${plusJakartaSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <body className="flex min-h-screen flex-col antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
+        />
         <ThemeProvider
           attribute="data-theme"
           defaultTheme="light"
           enableSystem={false}
           disableTransitionOnChange={false}
         >
-          {children}
+          <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

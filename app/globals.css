@@ -320,6 +320,57 @@ body {
 }
 
 /* ==========================================================================
+   Lightweight Pure-CSS Entrance & Lightbox Animations (Zero Framer Motion)
+   ========================================================================== */
+
+@keyframes editorial-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lightbox-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightbox-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-editorial-fade-up {
+  animation: editorial-fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-editorial-fade-up-delayed {
+  animation: editorial-fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.animate-lightbox-backdrop {
+  animation: lightbox-fade-in 0.18s ease-out both;
+}
+
+.animate-lightbox-panel {
+  animation: lightbox-scale-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ==========================================================================
    Prefers Reduced Motion
    ========================================================================== */
 

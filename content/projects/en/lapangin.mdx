@@ -1,0 +1,37 @@
+---
+title: "LapangIn — Sports Venue Booking"
+slug: "lapangin"
+category: "Web App"
+role: "Full-Stack Web Developer"
+techStack: ["Laravel 11", "PHP 8.2", "MySQL", "Tailwind CSS", "Alpine.js", "Docker", "PHPUnit"]
+timeline: "Nov 2026"
+status: "Completed"
+shortDescription: "Full-stack Laravel 11 sports venue reservation system with multi-slot anti-conflict locking, day/night dynamic pricing, promo vouchers, Docker containerization, and PDF/Excel reporting."
+problem: "Conventional sports venue operators often suffer from double bookings, error-prone day vs. night pricing calculations, and manual payment tracking over chat messages."
+solution: "Built a full-stack Laravel 11 web application displaying real-time hourly slot availability, enforcing anti-conflict multi-slot locks, computing dynamic pricing automatically, supporting admin DP/full payment verification, and shipping with Docker and PHPUnit coverage."
+features:
+  [
+    "Multi-sport venue catalog (Futsal, Badminton, Mini Soccer, Padel, Basketball) with real-time slot checks",
+    "Anti-conflict multi-slot booking with automatic daytime (< 18:00) and nighttime (>= 18:00) rate calculation",
+    "Promo code validation (quota, expiry, minimum spend) and automatic payment timeout expiration",
+    "Semi-automated payment workflow (Bank Transfer/QRIS/E-Wallet, deposit or full) with Admin verification panel",
+    "Printable PDF booking receipts (DomPDF) and admin financial exports to PDF & Excel",
+    "Docker containerization for cross-environment deployment plus PHPUnit 11 automated tests",
+  ]
+challenges: "Designing multi-slot schedule locking resilient against booking collisions while keeping transaction state transitions (pending, expired, verified, rejected) strictly consistent at the database level."
+lessonsLearned: "Clean separation of core business rules (pricing, schedule conflict checks, expiration policies) in the backend combined with automated PHPUnit feature and unit tests prevents costly logic regressions."
+order: 3
+featured: true
+thumbnail: "/images/projects/thumb-lapangin.png"
+demoUrl: "https://lapangin-three.vercel.app/"
+---
+
+# LapangIn — Sports Venue Reservation System
+
+**LapangIn** is a full-stack **Laravel 11** web application that digitizes sports venue reservations from live slot discovery all the way through payment verification and accounting exports.
+
+## Architecture & Deployment
+
+- **Backend & Business Rules:** Laravel 11 (PHP 8.2+) enforces conflict-free multi-slot locking, daytime/nighttime dynamic pricing, and multi-role access control (Guest, Member, Admin).
+- **Responsive Front-End:** Blade templates paired with **Tailwind CSS**, **Alpine.js**, and **Vite** deliver fast self-service booking without waiting for manual chat replies.
+- **Production Readiness:** Containerized with a `Dockerfile` for portable deployments, PDF/Excel reporting (`laravel-dompdf`, `maatwebsite/excel`), and automated verification via **PHPUnit 11**.

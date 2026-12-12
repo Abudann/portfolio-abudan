@@ -2,32 +2,37 @@
 title: "Personal Portfolio"
 slug: "personal-portfolio"
 category: "Web App"
-role: "Fullstack Web Developer"
-techStack: ["Next.js 16", "TypeScript", "Tailwind CSS v4", "Framer Motion"]
-timeline: "Juli – Nov 2026"
+role: "Full-Stack Web Developer & UI Designer"
+techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "MDX", "Resend", "Cloudflare Turnstile"]
+timeline: "Jul – Des 2026"
 status: "Maintained"
-shortDescription: "Website portofolio interaktif dengan performa tinggi, animasi modern, dan sistem manajemen konten (CMS) berbasis MDX."
-problem: "Membutuhkan sebuah platform profesional untuk memamerkan proyek-proyek dan keahlian teknis kepada klien dan rekruter dengan pengalaman pengguna (UX) yang sangat mulus."
-solution: "Membangun website statis yang dioptimasi menggunakan Next.js (App Router), mengintegrasikan sistem file MDX agar konten proyek mudah di-update tanpa database, serta menggunakan Tailwind CSS v4 untuk styling yang cepat dan efisien."
+shortDescription: "Website portofolio bergaya Warm Editorial Craft × Swiss Geometry di Next.js 16 dengan dukungan bilingual penuh EN/ID, 9 studi kasus MDX statis, animasi CSS murni tanpa Framer Motion, dan SEO domain kustom."
+problem: "Template portofolio generik sering mengorbankan keterbacaan, identitas visual, dan performa—menyembunyikan bukti rekayasa nyata di balik library animasi berat, klise dark-mode neon, dan konten satu bahasa."
+solution: "Membangun ulang portofolio dari nol di Next.js 16 App Router dengan sistem desain Warm Editorial Craft × Swiss Geometry (kertas hangat, matte charcoal dark mode, radius kontrol 6px), bilingual penuh EN/ID termasuk 9 studi kasus MDX, animasi CSS murni, SEO lengkap (sitemap dinamis, JSON-LD, ikon monogram, OG image), serta API kontak Resend berproteksi Cloudflare Turnstile."
 features:
   [
-    "Sistem Konten MDX Dinamis",
-    "Tema Terang/Gelap Otomatis",
-    "Cloudflare Turnstile Anti-Spam",
-    "SEO Optimization (Open Graph & Metadata)",
-    "Animasi Scroll & Micro-interaction",
+    "Sistem desain Warm Editorial Craft × Swiss Geometry (light-first warm paper & matte charcoal dark mode, radius tombol 6px)",
+    "Dukungan bilingual penuh EN/ID (default English) mencakup seluruh UI, 9 studi kasus MDX, halaman Privacy/404, serta unduh CV sesuai bahasa aktif",
+    "Engine studi kasus MDX statis dilengkapi Video Showcase vertikal 9:16 dan galeri lightbox antarmuka mobile",
+    "Animasi CSS murni tanpa Framer Motion yang menghormati prefers-reduced-motion untuk bundle klien lebih ringan",
+    "Fondasi SEO teknis di www.abudan.my.id: metadata canonical, sitemap.ts dinamis, JSON-LD Person + WebSite, OG image, dan ikon monogram",
+    "Endpoint Contact API dengan rate limiting, verifikasi Cloudflare Turnstile, dan pengiriman email via Resend",
   ]
-challenges: "Mengatasi masalah kompatibilitas efek 'backdrop-blur' pada CSS dengan elemen berposisi 'fixed' pada mobile menu, serta memastikan semua animasi mendukung preferensi aksesibilitas pengguna (prefers-reduced-motion)."
-lessonsLearned: "Mendapatkan pemahaman lebih dalam tentang optimasi Next.js terbaru (v15), penggunaan Tailwind CSS v4 berbasis konfigurasi `@theme`, serta teknik pengelolaan state React tingkat lanjut."
+challenges: "Bermigrasi dari layout satu bahasa yang bergantung pada Framer Motion ke arsitektur bilingual statis di Next.js 16—mengompilasi body MDX bahasa Inggris dan Indonesia di sisi server agar perpindahan bahasa instan tanpa parser markdown di klien maupun layout shift."
+lessonsLearned: "Kejelasan mengalahkan efek visual berlebihan: mengganti library animasi berat dengan token CSS semantik, grid Swiss yang rapi, dan studi kasus berbasis bukti meningkatkan kecepatan muat sekaligus keterbacaan bagi rekruter dan klien."
 order: 8
 featured: false
 thumbnail: "/images/thumb-project-portofolio.png"
 githubUrl: "https://github.com/Abudann/portfolio-abudan"
-demoUrl: "https://portfolio-abudan.vercel.app/"
+demoUrl: "https://www.abudan.my.id"
 ---
 
-Website portofolio ini adalah representasi dari komitmen saya terhadap pengembangan web modern yang berfokus pada **performa**, **aksesibilitas**, dan **estetika**.
+# Personal Portfolio — Warm Editorial Craft × Swiss Geometry
 
-Tidak menggunakan pendekatan _template_ biasa, aplikasi ini sepenuhnya dikembangkan (_scratch_) dengan arsitektur yang sangat terukur. Menggunakan **MDX** (Markdown with JSX) memungkinkan saya untuk menambahkan proyek baru semudah menyalin dan menempel sebuah file teks, namun tetap mewariskan gaya UI yang konsisten dan elegan.
+Website portofolio ini dibangun dari nol menggunakan **Next.js 16 (App Router)** dan **Tailwind CSS v4** sebagai etalase karya rekayasa perangkat lunak sekaligus pembuktian standar craft antarmuka, performa, dan SEO teknis.
 
-Proyek ini telah _live_ di Vercel dan siap memberikan impresi pertama yang memukau bagi siapa pun yang mengunjunginya.
+## Keputusan Desain & Arsitektur
+
+- **Warm Editorial Craft × Swiss Geometry:** Dirancang *light-first* di atas permukaan kertas hangat (`#F6F3EC` / `#FFFDF9`) dengan aksen hijau hutan (`#1D4635`) dan terakota (`#B84E27`), dipadukan dengan *dark mode* arang matte organik—tanpa efek neon generik, radius kontrol presisi `6px`, serta tipografi editorial (`Plus Jakarta Sans`, `Instrument Serif`, `JetBrains Mono`).
+- **Bilingual Instan Berbasis Static Rendering (EN / ID):** Seluruh halaman dan 9 studi kasus MDX dikompilasi di server untuk bahasa Inggris maupun Indonesia, sehingga pergantian bahasa berlangsung seketika sementara file CV PDF yang diunduh, label aksesibilitas, dan seluruh narasi ikut sinkron otomatis.
+- **Performa Ringan & CI:** Menghapus `framer-motion` dan menggantinya dengan `@keyframes` CSS murni yang patuh `prefers-reduced-motion`, menambahkan `sitemap.ts` dinamis, skema JSON-LD `Person` + `WebSite`, serta otomasi typecheck, lint, dan build melalui GitHub Actions sebelum auto-deploy ke **www.abudan.my.id** di Vercel.

@@ -1,0 +1,46 @@
+---
+title: "Forum Diskusi App — Testing & CI/CD"
+slug: "forum-diskusi-app"
+category: "Web App"
+role: "Full-Stack Web Developer & QA Automation"
+techStack: ["React 19", "Redux Toolkit", "Vitest", "Cypress", "Storybook", "GitHub Actions", "Vercel"]
+timeline: "Aug – Sep 2026"
+status: "Completed"
+shortDescription: "React 19 & Redux Toolkit discussion forum backed by 4-layer automated testing (Unit, Integration, Component, Cypress E2E), Storybook component docs, and GitHub Actions CI/CD."
+problem: "Modern front-end applications easily accumulate regressions as features grow when teams rely solely on manual checks and unprotected deployments without automated quality gates."
+solution: "Engineered a predictable Redux Toolkit discussion forum fortified with 4 layers of automated testing (Vitest, React Testing Library, Cypress E2E), isolated Storybook documentation, and a GitHub Actions CI/CD pipeline enforcing branch protection on main."
+features:
+  [
+    "Full user authentication flow (Register, Login, Logout, Session Preload)",
+    "Thread feed, reactive category filtering, nested comments, and user leaderboards",
+    "Optimistic UI Upvote & Downvote interactions on threads and comments",
+    "14 Unit Tests (Reducers), 7 Integration Tests (Thunks + API Mocking), Component Tests, and Cypress E2E",
+    "Storybook isolated UI documentation for core components (VoteButton, Avatar, ThreadItem)",
+    "GitHub Actions CI + Branch Protection on main + Automatic Vercel deployments",
+  ]
+challenges: "Ensuring the entire automated suite (ESLint, Vitest, and headless Cypress E2E) executed deterministically in CI while configuring strict Branch Protection rules so untested code can never reach production."
+lessonsLearned: "Automated testing and CI/CD discipline turn feature iteration and refactoring into confident, fast workflows that catch regressions long before users ever see them."
+order: 1
+featured: true
+thumbnail: "/images/projects/thumb-forum-diskusi.png"
+demoUrl: "https://forum-diskusi-app-beta.vercel.app/"
+screenshots:
+  [
+    "/images/projects/thumb-forum-diskusi.png",
+    "/images/projects/forum-diskusi/ci-check-pass.png",
+    "/images/projects/forum-diskusi/branch-protection.png"
+  ]
+---
+
+# Forum Diskusi App — Automation Testing & CI/CD
+
+This project goes beyond visual features to focus squarely on **Software Quality Engineering**—spanning front-end state architecture all the way to automated release pipelines.
+
+## Layered Testing Architecture
+
+Every code change is automatically verified before it is allowed to merge into `main`:
+
+1. **Unit Testing (Vitest):** 14 test scenarios covering `threads` and `threadDetail` reducers to validate pure state transitions.
+2. **Integration Testing (Thunks + API Mocking):** 7 asynchronous thunk test suites (`shared`, `authUser`, `threads`) with deterministic API mocks.
+3. **Component Testing (React Testing Library):** Verifies interactive UI components (`VoteButton`, `ThreadItem`, `LoginPage`, `RegisterPage`) respond accurately to user input.
+4. **End-to-End Testing (Cypress):** Automates live authentication flows inside a real headless browser on GitHub Actions prior to auto-deploying to **Vercel**.

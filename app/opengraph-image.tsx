@@ -1,7 +1,6 @@
 import { ImageResponse } from "next/og";
-import { siteConfig } from "@/lib/utils";
+import { SITE_DOMAIN, siteConfig } from "@/lib/utils";
 
-export const runtime = "edge";
 export const alt = "Abudan — Full-Stack Web & Mobile Engineer Portfolio";
 export const size = {
   width: 1200,
@@ -42,6 +41,7 @@ export default async function Image() {
       <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
         <div
           style={{
+            display: "flex",
             fontSize: "68px",
             fontWeight: 700,
             letterSpacing: "-0.03em",
@@ -49,19 +49,19 @@ export default async function Image() {
             color: "#16211B",
           }}
         >
-          {siteConfig.name} — Full-Stack Web &amp; Mobile Engineer.
+          {`${siteConfig.name} — Full-Stack Web & Mobile Engineer.`}
         </div>
 
         <div
           style={{
+            display: "flex",
             fontSize: "26px",
             color: "#4A564E",
             maxWidth: "920px",
             lineHeight: 1.45,
           }}
         >
-          React, TypeScript, Laravel &amp; Flutter · Automated Testing, CI/CD &amp; AI-Assisted
-          Engineering.
+          {"React, TypeScript, Laravel & Flutter · Automated Testing, CI/CD & AI-Assisted Engineering."}
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export default async function Image() {
         }}
       >
         <span>IEEE YESIST12 Grand Finalist · 94/94 Flutter Tests · Published npm CLI</span>
-        <span style={{ color: "#1D4635", fontWeight: 600 }}>portfolio-abudan.vercel.app</span>
+        <span style={{ color: "#1D4635", fontWeight: 600 }}>{SITE_DOMAIN}</span>
       </div>
     </div>,
     {

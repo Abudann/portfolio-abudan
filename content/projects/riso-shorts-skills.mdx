@@ -4,29 +4,93 @@ slug: "riso-shorts-skills"
 category: "CLI & AI Tools"
 role: "AI Workflow & Prompt Systems Engineer"
 techStack: ["Prompt Engineering", "React (Remotion)", "Three.js", "Python", "FFmpeg"]
-timeline: "Okt – Nov 2026"
+timeline: "Okt – Des 2026"
 status: "Maintained"
 shortDescription: "Paket plugin & custom skill agen AI modular (3-skill pipeline) dengan protokol system prompt terstruktur, render lokal Remotion/Three.js, dan gerbang QA Python otomatis."
 problem: "Output generatif dari AI sering kali tidak konsisten secara gaya visual, struktur narasi, maupun kualitas teknis jika hanya mengandalkan prompt bebas tanpa arsitektur dan validasi otomatis."
 solution: "Merancang arsitektur plugin agen AI 3-tahap (riso-story-architect, riso-2d-explainer, riso-diorama-3d) lengkap dengan blueprint narasi, sistem desain 5-tinta Risograph, render deterministik berbasis kode (React Remotion & Three.js), dan gerbang QA Python otomatis."
 features:
   [
-    "Arsitektur 3-Skill Modular yang berbagi satu standar narasi dan DNA visual",
-    "System prompt terstruktur lengkap dengan guardrail anti-drift dan aturan produksi",
-    "Gerbang Script QA otomatis (script_qa.py) dengan ambang kelulusan >= 80/100",
+    "Arsitektur 3-Skill Modular yang berbagi satu standar narasi dan DNA visual 5-tinta Risograph",
+    "System prompt terstruktur lengkap dengan guardrail anti-drift dan aturan produksi per beat",
+    "Gerbang Script QA otomatis (script_qa.py) dengan ambang kelulusan >= 80/100 sebelum masuk tahap kode",
     "Pipeline render 2D (React + SVG di Remotion) dan 2.5D (Three.js + @remotion/three) 100% lokal",
-    "Audio mastering otomatis (-14 LUFS via FFmpeg) & verifikasi video (short_qa.py)",
+    "Audio mastering otomatis (-14 LUFS via FFmpeg) & verifikasi zona aman video (short_qa.py)",
+    "6 episode vertikal 9:16 selesai diproduksi end-to-end lintas engine 2D Explainer dan 2.5D Diorama",
   ]
 challenges: "Menerjemahkan kriteria kreatif dan teknis yang kompleks menjadi instruksi agen AI yang deterministik, dapat diulang, dan terverifikasi secara programatik tanpa bergantung pada generator video AI eksternal."
 lessonsLearned: "Kunci AI-assisted engineering yang andal bukan pada prompt yang panjang, melainkan kombinasi arsitektur modular, kontrak data yang jelas, dan automated QA gate untuk memverifikasi setiap output AI."
 order: 5
 featured: true
 thumbnail: "/images/projects/thumb-riso-shorts-skills.png"
+videos:
+  [
+    {
+      id: "ep01",
+      episode: "EP 01",
+      mode: "2D Explainer",
+      duration: "0:57",
+      title: "Kenapa Baterai HP 1% Lebih Awet dari 30%?",
+      description: "Explainer mekanisme baterai lithium-ion & fuel-gauge voltage buffering lewat analogi jarum tangki bensin di huruf E.",
+      src: "/videos/riso-shorts/ep01-baterai-1-persen.mp4",
+      poster: "/images/projects/riso-shorts/ep01-baterai-1-persen.jpg",
+    },
+    {
+      id: "ep02",
+      episode: "EP 02",
+      mode: "2D Explainer",
+      duration: "1:22",
+      title: "Apa Jadinya Kalau 3 Nol Rupiah Dihapus?",
+      description: "Simulasi redenominasi (Rp1.000 → Rp1) vs efek pembulatan harga dengan animasi Risograph 2D 30fps tanpa kartu slide.",
+      src: "/videos/riso-shorts/ep02-hapus-3-nol-rupiah.mp4",
+      poster: "/images/projects/riso-shorts/ep02-hapus-3-nol-rupiah.jpg",
+    },
+    {
+      id: "ep03",
+      episode: "EP 03",
+      mode: "2.5D Diorama",
+      duration: "1:24",
+      title: "Jembatan Baja yang Jadi Roller Coaster (Tacoma 1940)",
+      description: "Diorama tabletop 2.5D Three.js yang merekonstruksi runtuhnya Jembatan Tacoma Narrows 1940 dan perbaikan desain 1950.",
+      src: "/videos/riso-shorts/ep03-jembatan-tacoma-1940.mp4",
+      poster: "/images/projects/riso-shorts/ep03-jembatan-tacoma-1940.jpg",
+    },
+    {
+      id: "ep04",
+      episode: "EP 04",
+      mode: "2D Explainer",
+      duration: "0:52",
+      title: "Kenapa Otak Tiba-tiba Muter Ulang Aib Lama?",
+      description: "Visualisasi Default Mode Network & negativity bias lewat metafora mode 'screensaver otak' dan folder arsip merah.",
+      src: "/videos/riso-shorts/ep04-otak-muter-aib.mp4",
+      poster: "/images/projects/riso-shorts/ep04-otak-muter-aib.jpg",
+    },
+    {
+      id: "ep05",
+      episode: "EP 05",
+      mode: "2D Explainer",
+      duration: "0:59",
+      title: "Kenapa Pesawat Gak Boleh Terbang Lurus Lewat Tibet?",
+      description: "Misteri jalur penerbangan Himalaya: batas aman turun darurat 3 km vs rata-rata dataran Tibet 4,5 km dalam peta radar animasi.",
+      src: "/videos/riso-shorts/ep05-pesawat-hindari-tibet.mp4",
+      poster: "/images/projects/riso-shorts/ep05-pesawat-hindari-tibet.jpg",
+    },
+    {
+      id: "ep06",
+      episode: "EP 06",
+      mode: "2.5D Diorama",
+      duration: "0:56",
+      title: "Di Kota Ini, Semua Orang Dilarang Bilang 'Gak Papa'!",
+      description: "Diorama satir 2.5D multi-karakter tentang psikologi represi emosi divisualisasikan lewat panci presto 3D bertekanan tinggi.",
+      src: "/videos/riso-shorts/ep06-dilarang-bilang-gak-papa.mp4",
+      poster: "/images/projects/riso-shorts/ep06-dilarang-bilang-gak-papa.jpg",
+    },
+  ]
 ---
 
 # Riso Shorts Studio — Custom AI Agent Plugin & QA Pipeline
 
-Proyek ini mengeksplorasi bagaimana **Prompt Engineering** dan **Software Engineering** digabungkan menjadi sistem produksi yang deterministik dan terukur.
+Proyek ini mengeksplorasi bagaimana **Prompt Engineering** dan **Software Engineering** digabungkan menjadi sistem produksi yang deterministik dan terukur—dibuktikan langsung lewat **6 episode vertikal 9:16** di atas.
 
 ## Arsitektur 3-Skill Pipeline
 

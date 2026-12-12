@@ -4,61 +4,67 @@ import { useState, useRef } from "react";
 import dynamic from "next/dynamic";
 import { ArrowRight, ArrowUpRight, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/lib/utils";
+import { useLanguage } from "@/components/shared/language-provider";
+import { getDictionary } from "@/lib/i18n";
+import { getCvFilename, getCvUrl, siteConfig } from "@/lib/utils";
 
 const DynamicTurnstile = dynamic(
   () => import("@marsidev/react-turnstile").then((mod) => mod.Turnstile),
   { ssr: false }
 );
 
-const directChannels = [
-  {
-    label: "EMAIL",
-    value: siteConfig.email,
-    href: siteConfig.social.email,
-    external: false,
-  },
-  {
-    label: "WHATSAPP",
-    value: `${siteConfig.phoneDisplay} · Chat Langsung`,
-    href: siteConfig.social.whatsapp,
-    external: true,
-  },
-  {
-    label: "GITHUB",
-    value: "github.com/Abudann",
-    href: siteConfig.social.github,
-    external: true,
-  },
-  {
-    label: "LINKEDIN",
-    value: "linkedin.com/in/abudan",
-    href: siteConfig.social.linkedin,
-    external: true,
-  },
-  {
-    label: "RESUME",
-    value: "Unduh CV (PDF)",
-    href: "/cv/Abudan_CV.pdf",
-    external: false,
-    download: true,
-  },
-];
-
 export function Contact() {
+  const { locale } = useLanguage();
+  const dict = getDictionary(locale);
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
   const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
+  const cvHref = getCvUrl(locale);
+  const cvFilename = getCvFilename(locale);
+
+  const directChannels = [
+    {
+      label: "EMAIL",
+      value: siteConfig.email,
+      href: siteConfig.social.email,
+      external: false,
+    },
+    {
+      label: "WHATSAPP",
+      value: `${siteConfig.phoneDisplay} · ${dict.contact.whatsappSuffix}`,
+      href: siteConfig.social.whatsappByLocale[locale],
+      external: true,
+    },
+    {
+      label: "GITHUB",
+      value: "github.com/Abudann",
+      href: siteConfig.social.github,
+      external: true,
+    },
+    {
+      label: "LINKEDIN",
+      value: "linkedin.com/in/abudan",
+      href: siteConfig.social.linkedin,
+      external: true,
+    },
+    {
+      label: dict.contact.resumeLabel,
+      value: dict.contact.resumeValue,
+      href: cvHref,
+      external: false,
+      download: cvFilename,
+    },
+  ];
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setErrorMessage(null);
 
     if (!token) {
-      setErrorMessage("Mohon selesaikan verifikasi keamanan Cloudflare Turnstile terlebih dahulu.");
+      setErrorMessage(dict.contact.turnstileRequiredError);
       return;
     }
 
@@ -87,7 +93,7 @@ export function Contact() {
     } catch (err) {
       console.error(err);
       setStatus("error");
-      setErrorMessage("Gagal mengirim pesan. Silakan coba lagi atau hubungi lewat email/WhatsApp.");
+      setErrorMessage(dict.contact.submitError);
     }
   };
 
@@ -98,15 +104,13 @@ export function Contact() {
           {/* Left: Hybrid Pitch + Direct Contact Rows */}
           <div className="lg:col-span-5">
             <p className="text-accent-highlight font-mono text-xs font-medium tracking-[0.06em] uppercase">
-              05 / Contact
+              {dict.contact.eyebrow}
             </p>
             <h2 className="text-ink-primary mt-2.5 text-3xl leading-[1.16] font-semibold tracking-[-0.02em] md:text-[34px]">
-              Mari bangun sesuatu yang solid bersama.
+              {dict.contact.heading}
             </h2>
             <p className="text-ink-secondary mt-4 text-sm leading-[1.7] md:text-[15px]">
-              Sedang mencari Full-Stack atau Flutter Engineer untuk tim Anda, atau butuh partner
-              membangun produk web/mobile dari nol hingga rilis? Kirim pesan lewat form di samping
-              atau hubungi langsung.
+              {dict.contact.pitch}
             </p>
 
             <div className="border-border-default divide-border-default mt-8 divide-y border-t border-b">
@@ -139,13 +143,13 @@ export function Contact() {
                   <CheckCircle2 className="text-status-available h-6 w-6" />
                 </div>
                 <h3 className="text-ink-primary text-xl font-semibold tracking-[-0.015em]">
-                  Pesan Terkirim
+                  {dict.contact.successTitle}
                 </h3>
                 <p className="text-ink-secondary mt-2 mb-6 max-w-sm text-sm leading-relaxed">
-                  Terima kasih telah menghubungi. Saya akan membalas pesan Anda secepatnya.
+                  {dict.contact.successBody}
                 </p>
                 <Button variant="secondary" size="sm" onClick={() => setStatus("idle")}>
-                  Kirim Pesan Lainnya
+                  {dict.contact.sendAnother}
                 </Button>
               </div>
             ) : (
@@ -153,7 +157,7 @@ export function Contact() {
                 <div className="grid gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <label htmlFor="name" className="text-ink-primary block text-[13px] font-medium">
-                      Nama <span className="text-accent-highlight">*</span>
+                      {dict.contact.nameLabel} <span className="text-accent-highlight">*</span>
                     </label>
                     <input
                       type="text"
@@ -161,7 +165,7 @@ export function Contact() {
                       name="name"
                       autoComplete="name"
                       required
-                      placeholder="Nama lengkap atau perusahaan"
+                      placeholder={dict.contact.namePlaceholder}
                       className="border-border-default bg-canvas text-ink-primary placeholder:text-ink-muted focus:border-accent-primary h-11 w-full rounded-[6px] border px-3.5 text-sm transition-colors focus:outline-none"
                     />
                   </div>
@@ -171,7 +175,7 @@ export function Contact() {
                       htmlFor="email"
                       className="text-ink-primary block text-[13px] font-medium"
                     >
-                      Email <span className="text-accent-highlight">*</span>
+                      {dict.contact.emailLabel} <span className="text-accent-highlight">*</span>
                     </label>
                     <input
                       type="email"
@@ -179,7 +183,7 @@ export function Contact() {
                       name="email"
                       autoComplete="email"
                       required
-                      placeholder="nama@perusahaan.com"
+                      placeholder={dict.contact.emailPlaceholder}
                       className="border-border-default bg-canvas text-ink-primary placeholder:text-ink-muted focus:border-accent-primary h-11 w-full rounded-[6px] border px-3.5 text-sm transition-colors focus:outline-none"
                     />
                   </div>
@@ -190,14 +194,14 @@ export function Contact() {
                     htmlFor="subject"
                     className="text-ink-primary block text-[13px] font-medium"
                   >
-                    Topik <span className="text-accent-highlight">*</span>
+                    {dict.contact.subjectLabel} <span className="text-accent-highlight">*</span>
                   </label>
                   <input
                     type="text"
                     id="subject"
                     name="subject"
                     required
-                    placeholder="Peluang Full-Time / Proyek Freelance / Kolaborasi"
+                    placeholder={dict.contact.subjectPlaceholder}
                     className="border-border-default bg-canvas text-ink-primary placeholder:text-ink-muted focus:border-accent-primary h-11 w-full rounded-[6px] border px-3.5 text-sm transition-colors focus:outline-none"
                   />
                 </div>
@@ -207,14 +211,14 @@ export function Contact() {
                     htmlFor="message"
                     className="text-ink-primary block text-[13px] font-medium"
                   >
-                    Pesan <span className="text-accent-highlight">*</span>
+                    {dict.contact.messageLabel} <span className="text-accent-highlight">*</span>
                   </label>
                   <textarea
                     id="message"
                     name="message"
                     required
                     rows={5}
-                    placeholder="Ceritakan singkat kebutuhan peran atau proyek yang ingin didiskusikan..."
+                    placeholder={dict.contact.messagePlaceholder}
                     className="border-border-default bg-canvas text-ink-primary placeholder:text-ink-muted focus:border-accent-primary w-full resize-y rounded-[6px] border px-3.5 py-3 text-sm transition-colors focus:outline-none"
                   />
                 </div>
@@ -240,7 +244,7 @@ export function Contact() {
 
                 <div className="border-border-default flex flex-col justify-between gap-4 border-t pt-4 sm:flex-row sm:items-center">
                   <span className="text-ink-muted font-mono text-xs">
-                    Protected by Cloudflare Turnstile
+                    {dict.contact.turnstileNotice}
                   </span>
                   <Button
                     type="submit"
@@ -251,11 +255,11 @@ export function Contact() {
                     {status === "loading" ? (
                       <>
                         <Loader2 className="h-4 w-4 animate-spin" />
-                        Mengirim...
+                        {dict.contact.sending}
                       </>
                     ) : (
                       <>
-                        Kirim Pesan
+                        {dict.contact.sendMessage}
                         <ArrowRight className="h-4 w-4" />
                       </>
                     )}

@@ -1,20 +1,26 @@
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { siteConfig } from "@/lib/utils";
+import { useLanguage } from "@/components/shared/language-provider";
+import { getDictionary } from "@/lib/i18n";
 
 export function TrackRecord() {
+  const { locale } = useLanguage();
+  const dict = getDictionary(locale);
+
   return (
     <section id="track-record" className="bg-canvas py-20 md:py-24">
       <div className="section-container">
         <SectionHeading
-          eyebrow="03 / Track Record"
-          title="Pengalaman, Pendidikan & Kredensial"
-          subtitle="Ringkasan kronologis yang mudah dipindai—dari infrastruktur jaringan hingga kompetisi teknologi internasional."
+          eyebrow={dict.trackRecord.eyebrow}
+          title={dict.trackRecord.title}
+          subtitle={dict.trackRecord.subtitle}
         />
 
         {/* Chronological Experience List (left-aligned CV index) */}
         <div className="border-border-default divide-border-default divide-y border-t">
-          {siteConfig.experience.map((exp) => {
+          {dict.trackRecord.experience.map((exp) => {
             const period =
               exp.startDate === exp.endDate ? exp.startDate : `${exp.startDate} — ${exp.endDate}`;
 
@@ -58,11 +64,11 @@ export function TrackRecord() {
           {/* Formal Education */}
           <div className="space-y-5 lg:col-span-6">
             <h3 className="text-accent-highlight font-mono text-xs font-medium tracking-[0.06em] uppercase">
-              Pendidikan Formal
+              {dict.trackRecord.educationHeading}
             </h3>
 
             <div className="space-y-4">
-              {siteConfig.education.map((edu) => (
+              {dict.trackRecord.education.map((edu) => (
                 <div
                   key={edu.institution}
                   className="border-border-default bg-surface rounded-[10px] border p-5"
@@ -89,11 +95,11 @@ export function TrackRecord() {
           {/* Selected Certifications (Compact hairline rows) */}
           <div className="space-y-5 lg:col-span-6">
             <h3 className="text-accent-highlight font-mono text-xs font-medium tracking-[0.06em] uppercase">
-              Sertifikasi Terpilih ({siteConfig.certificates.length})
+              {dict.trackRecord.certificationsHeading(dict.trackRecord.certificates.length)}
             </h3>
 
             <div className="border-border-default divide-border-default divide-y border-t border-b">
-              {siteConfig.certificates.map((cert) => (
+              {dict.trackRecord.certificates.map((cert) => (
                 <div
                   key={`${cert.title}-${cert.date}`}
                   className="flex items-center justify-between gap-4 py-3.5"
@@ -115,11 +121,13 @@ export function TrackRecord() {
                       rel="noopener noreferrer"
                       className="text-accent-highlight hover:text-ink-primary inline-flex shrink-0 items-center gap-1 font-mono text-xs font-medium transition-colors"
                     >
-                      Verifikasi
+                      {dict.trackRecord.verify}
                       <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
                   ) : (
-                    <span className="text-ink-muted shrink-0 font-mono text-xs">Tersertifikasi</span>
+                    <span className="text-ink-muted shrink-0 font-mono text-xs">
+                      {dict.trackRecord.certified}
+                    </span>
                   )}
                 </div>
               ))}

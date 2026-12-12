@@ -1,8 +1,26 @@
 import fs from "fs";
 import path from "path";
 import matter from "gray-matter";
+import type { Locale } from "@/lib/utils";
 
 const PROJECTS_DIR = path.join(process.cwd(), "content/projects");
+const PROJECTS_EN_DIR = path.join(PROJECTS_DIR, "en");
+
+export interface ProjectScreenshotItem {
+  src: string;
+  caption?: string;
+}
+
+export interface ProjectVideoItem {
+  id: string;
+  episode: string;
+  mode: "2D Explainer" | "2.5D Diorama";
+  duration: string;
+  title: string;
+  description: string;
+  src: string;
+  poster: string;
+}
 
 export interface ProjectFrontmatter {
   title: string;
@@ -21,7 +39,9 @@ export interface ProjectFrontmatter {
   demoUrl?: string;
   githubUrl?: string;
   thumbnail?: string;
-  screenshots?: string[];
+  screenshots?: (string | ProjectScreenshotItem)[];
+  galleryLayout?: "default" | "mobile";
+  videos?: ProjectVideoItem[];
   featured?: boolean;
   order: number;
 }
@@ -43,13 +63,18 @@ export function getProjectSlugs(): string[] {
 }
 
 /**
- * Get a single project by slug
+ * Get a single project by slug and locale (defaults to English "en", falls back to base ID file)
  */
-export function getProjectBySlug(slug: string): Project | null {
-  const filePath = path.join(PROJECTS_DIR, `${slug}.mdx`);
-  if (!fs.existsSync(filePath)) return null;
+export function getProjectBySlug(slug: string, locale: Locale = "en"): Project | null {
+  const baseFilePath = path.join(PROJECTS_DIR, `${slug}.mdx`);
+  const enFilePath = path.join(PROJECTS_EN_DIR, `${slug}.mdx`);
 
-  const fileContent = fs.readFileSync(filePath, "utf-8");
+  const targetPath =
+    locale === "en" && fs.existsSync(enFilePath) ? enFilePath : baseFilePath;
+
+  if (!fs.existsSync(targetPath)) return null;
+
+  const fileContent = fs.readFileSync(targetPath, "utf-8");
   const { data, content } = matter(fileContent);
 
   return {
@@ -59,14 +84,24 @@ export function getProjectBySlug(slug: string): Project | null {
 }
 
 /**
- * Get all projects, sorted by order field
+ * Get all projects for a given locale, sorted by order field
  */
-export function getAllProjects(): Project[] {
+export function getAllProjects(locale: Locale = "en"): Project[] {
   const slugs = getProjectSlugs();
   const projects = slugs
-    .map((slug) => getProjectBySlug(slug))
+    .map((slug) => getProjectBySlug(slug, locale))
     .filter((p): p is Project => p !== null)
     .sort((a, b) => a.frontmatter.order - b.frontmatter.order);
 
   return projects;
+}
+
+/**
+ * Get all projects for both locales in a single object for static client switching
+ */
+export function getAllProjectsByLocale(): Record<Locale, Project[]> {
+  return {
+    en: getAllProjects("en"),
+    id: getAllProjects("id"),
+  };
 }

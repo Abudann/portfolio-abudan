@@ -1,0 +1,39 @@
+---
+title: "env-sync-checker — CLI & GitHub Action"
+slug: "env-sync-checker"
+category: "CLI & AI Tools"
+role: "Creator & Open-Source Maintainer"
+techStack: ["TypeScript", "Node.js", "Vitest", "tsup", "GitHub Actions", "npm"]
+timeline: "Aug – Sep 2026"
+status: "Maintained"
+shortDescription: "Open-source npm CLI tool and GitHub Action that automatically detects .env vs .env.example variable drift before it causes production runtime crashes."
+problem: "Developers frequently add new environment variables to their local .env file while forgetting to update .env.example—leading to silent runtime failures for teammates or broken production deploys."
+solution: "Built a lightweight TypeScript & Node.js CLI tool runnable with zero install via npx env-sync-checker, packaged simultaneously as a drop-in GitHub Action for automated pull request checks."
+features:
+  [
+    "Zero-install execution directly via npx env-sync-checker",
+    "Instant detection of missing keys and extra keys between .env and .env.example",
+    "Ready-to-use GitHub Action (action.yml) to block out-of-sync pull requests automatically",
+    "Non-zero exit codes tailored for strict CI/CD quality gates",
+    "100% passing Vitest unit test suite with strict TypeScript typechecking",
+  ]
+challenges: "Tracking down and fixing a subtle conditional-skip YAML bug in the GitHub Actions workflow that silently bypassed verification when a preceding step failed."
+lessonsLearned: "Hands-on experience owning the complete open-source package lifecycle—from tsup bundling and semantic versioning on the npm registry to debugging CI automation pipelines."
+order: 4
+featured: true
+thumbnail: "/images/projects/thumb-env-sync-checker.png"
+demoUrl: "https://www.npmjs.com/package/env-sync-checker"
+githubUrl: "https://github.com/Abudann/env-sync-checker"
+---
+
+# env-sync-checker — Open-Source CLI Tool & GitHub Action
+
+`env-sync-checker` is an open-source developer tool I designed and published to the **npm registry** to eliminate the classic environment configuration drift bug across collaborative engineering teams.
+
+## Usage
+
+```bash
+npx env-sync-checker
+```
+
+The command immediately compares keys between `.env` and `.env.example`, reports missing or undeclared variables clearly, and exits with a strict status code so it integrates effortlessly into **GitHub Actions** pipelines.

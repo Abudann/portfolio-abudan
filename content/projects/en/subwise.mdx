@@ -1,0 +1,73 @@
+---
+title: "SubWise — Offline Subscription Tracker"
+slug: "subwise"
+category: "Mobile App"
+role: "Mobile Engineer & UI/UX Designer"
+techStack: ["Flutter 3.29", "Dart", "Riverpod 2", "Drift (SQLite)", "GoRouter", "Figma"]
+timeline: "Oct – Nov 2026"
+status: "Completed"
+shortDescription: "100% offline-first Flutter subscription & recurring bill tracker built with Clean Architecture, 94/94 automated tests, and a custom Botanical Expressive design system synced 1:1 with Figma."
+problem: "Many people forget to cancel digital auto-renewals, yet existing subscription trackers are cluttered with ads, force cloud accounts, or ask for bank credentials."
+solution: "Designed and engineered SubWise from scratch as a 100% offline-first Android & desktop app using Drift SQLite, Riverpod 2, locally cached multi-currency conversion (Frankfurter ECB API), and a bespoke Botanical Expressive design system mirrored 1:1 from Figma into Flutter."
+features:
+  [
+    "100% Offline-First with zero ads, zero tracking, and zero bank login requirements (GPL-3.0 open-source)",
+    "Botanical Expressive design system (Light Curved Forest & Dark Organic Wash) synced 1:1 from Figma to Flutter",
+    "Interactive Category Donut Chart with collision-free percentage labels & CustomPainter Flowing Wavy Progress Bar",
+    "4 offline quick utilities: Billing Schedule Calendar, What-If Savings Simulator, H-3 Reminders, and CSV Export",
+    "Automatic multi-currency conversion (USD/EUR to IDR) via Frankfurter ECB API with resilient local SQLite caching",
+    "94/94 automated tests passing (Unit, Widget, Integration) & 0 warnings under strict very_good_analysis",
+  ]
+challenges: "Diagnosing and fixing a real SqliteException(2067) crash when refreshing currency exchange caches in Drift SQLite—caused by insertOnConflictUpdate() targeting the default primary key id instead of the composite UNIQUE(base_currency, target_currency) constraint."
+lessonsLearned: "Pairing intentional visual craft (moving beyond generic app templates) with architectural rigor (Feature-First Clean Architecture, RepaintBoundary for 60fps animation isolation, and regression tests for every database bug) produces software users genuinely enjoy."
+order: 2
+featured: true
+thumbnail: "/images/projects/thumb-subwise.png"
+githubUrl: "https://github.com/Abudann/SubWise"
+galleryLayout: "mobile"
+screenshots:
+  [
+    {
+      src: "/images/projects/subwise/ui/dashboard-light.png",
+      caption: "Home Dashboard — Light Curved Forest",
+    },
+    {
+      src: "/images/projects/subwise/ui/dashboard-dark.png",
+      caption: "Home Dashboard — Dark Organic Wash",
+    },
+    {
+      src: "/images/projects/subwise/ui/subscriptions-list.png",
+      caption: "Subscriptions List — Category Filter & Search",
+    },
+    {
+      src: "/images/projects/subwise/ui/category-donut.png",
+      caption: "Interactive Category Allocation Donut Chart",
+    },
+    {
+      src: "/images/projects/subwise/ui/billing-calendar.png",
+      caption: "Billing Schedule Calendar Utility Sheet",
+    },
+    {
+      src: "/images/projects/subwise/ui/savings-simulator.png",
+      caption: "What-If Savings Simulator Sheet",
+    },
+    {
+      src: "/images/projects/subwise/ui/reminders-sheet.png",
+      caption: "Customizable H-3 Bill Reminders Sheet",
+    },
+    {
+      src: "/images/projects/subwise/ui/export-csv-sheet.png",
+      caption: "Offline CSV Export & Share Sheet",
+    },
+  ]
+---
+
+# SubWise — 100% Offline-First Subscription Tracker
+
+**SubWise** started from a simple frustration with silent recurring auto-renewals and evolved into an open-source demonstration of how expressive visual design and strict software engineering reinforce each other.
+
+## Engineering & Code Quality Highlights
+
+- **60fps Isolated UI Craft:** The `WavyProgressBar` animation is isolated inside a `RepaintBoundary` with `CustomPainter(repaint: controller)`, eliminating per-frame widget rebuilds while respecting system *Reduce Motion* accessibility settings.
+- **Database Root-Cause Fix:** Resolved `SqliteException(2067)` during currency cache refreshes permanently via `DoUpdate(..., target: [baseCurrency, targetCurrency])` and locked the fix behind an automated regression test.
+- **Verified Automatically:** All **94/94 automated tests** pass with **0 static analyzer warnings** under strict `very_good_analysis` rules, with full source code published publicly on [GitHub](https://github.com/Abudann/SubWise).

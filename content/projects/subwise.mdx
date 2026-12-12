@@ -11,7 +11,7 @@ problem: "Banyak pengguna lupa membatalkan auto-renewal langganan digital, namun
 solution: "Merancang dan membangun SubWise dari nol dengan pendekatan 100% offline-first menggunakan Drift SQLite, Riverpod 2, konversi kurs otomatis ter-cache (Frankfurter ECB API), serta sistem desain kustom Botanical Expressive yang sinkron 1:1 antara Figma dan Flutter."
 features:
   [
-    "100% Offline-First tanpa iklan, tanpa tracker, dan tanpa login bank",
+    "100% Offline-First tanpa iklan, tanpa tracker, dan tanpa login bank (open-source GPL-3.0)",
     "Sistem desain Botanical Expressive (Light Curved Forest & Dark Organic Wash) 1:1 Figma ke Flutter",
     "Interactive Donut Chart dengan label persen anti-tumpuk & Flowing Wavy Progress Bar berbasis CustomPainter",
     "4 utilitas cepat offline: Kalender Tagihan, Simulasi Hemat, Pengingat H-3, dan Ekspor CSV",
@@ -23,13 +23,42 @@ lessonsLearned: "Menyatukan craft visual (keluar dari UI generik) dengan disipli
 order: 2
 featured: true
 thumbnail: "/images/projects/thumb-subwise.png"
+githubUrl: "https://github.com/Abudann/SubWise"
+galleryLayout: "mobile"
 screenshots:
   [
-    "/images/projects/subwise/01-cover-hero.png",
-    "/images/projects/subwise/02-design-system.png",
-    "/images/projects/subwise/03-interactive-craft.png",
-    "/images/projects/subwise/04-utility-sheets.png",
-    "/images/projects/subwise/05-architecture-stats.png"
+    {
+      src: "/images/projects/subwise/ui/dashboard-light.png",
+      caption: "Beranda Utama — Light Curved Forest",
+    },
+    {
+      src: "/images/projects/subwise/ui/dashboard-dark.png",
+      caption: "Beranda Utama — Dark Organic Wash",
+    },
+    {
+      src: "/images/projects/subwise/ui/subscriptions-list.png",
+      caption: "Daftar Langganan — Filter Kategori & Pencarian",
+    },
+    {
+      src: "/images/projects/subwise/ui/category-donut.png",
+      caption: "Donut Chart Alokasi Kategori Interaktif",
+    },
+    {
+      src: "/images/projects/subwise/ui/billing-calendar.png",
+      caption: "Bottom Sheet Jadwal Tagihan Bulanan",
+    },
+    {
+      src: "/images/projects/subwise/ui/savings-simulator.png",
+      caption: "Bottom Sheet Simulasi Hemat",
+    },
+    {
+      src: "/images/projects/subwise/ui/reminders-sheet.png",
+      caption: "Pengaturan Pengingat Tagihan H-3",
+    },
+    {
+      src: "/images/projects/subwise/ui/export-csv-sheet.png",
+      caption: "Ekspor & Bagikan Data CSV Offline",
+    },
   ]
 ---
 
@@ -41,4 +70,4 @@ screenshots:
 
 - **Performa UI Ringan:** Animasi `WavyProgressBar` diisolasi di dalam `RepaintBoundary` + `CustomPainter(repaint: controller)` sehingga tidak memicu *widget rebuild* setiap frame serta menghormati preferensi *Reduce Motion*.
 - **Root Cause Analysis Bug Database:** Kasus `SqliteException(2067)` pada pembaruan cache kurs diselesaikan secara permanen dengan `DoUpdate(..., target: [baseCurrency, targetCurrency])` dan dikunci dengan *regression test*.
-- **Teruji Otomatis:** Seluruh **94/94 automated tests** lolos dengan **0 analyzer warnings** di bawah aturan ketat `very_good_analysis`.
+- **Teruji Otomatis & Open-Source:** Seluruh **94/94 automated tests** lolos dengan **0 analyzer warnings** di bawah aturan ketat `very_good_analysis`, dan seluruh kode sumbernya tersedia publik di [GitHub](https://github.com/Abudann/SubWise).

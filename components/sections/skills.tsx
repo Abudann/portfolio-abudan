@@ -1,8 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { SectionHeading } from "@/components/shared/section-heading";
-import { siteConfig } from "@/lib/utils";
+import { useLanguage } from "@/components/shared/language-provider";
+import { getDictionary } from "@/lib/i18n";
 
 export function Skills() {
+  const { locale } = useLanguage();
+  const dict = getDictionary(locale);
+
   return (
     <section
       id="capabilities"
@@ -10,13 +16,13 @@ export function Skills() {
     >
       <div className="section-container">
         <SectionHeading
-          eyebrow="02 / Capabilities & Approach"
-          title="Kapabilitas Teknis Berbasis Bukti"
-          subtitle="Tanpa angka progress bar arbitrer—setiap kompetensi terhubung langsung ke sistem dan repositori nyata."
+          eyebrow={dict.skills.eyebrow}
+          title={dict.skills.title}
+          subtitle={dict.skills.subtitle}
         />
 
         <div className="border-border-default divide-border-default divide-y border-t border-b">
-          {siteConfig.capabilities.map((cap) => (
+          {dict.skills.items.map((cap) => (
             <div
               key={cap.index}
               className="grid gap-4 py-7 md:grid-cols-12 md:items-start md:gap-8"
@@ -46,14 +52,14 @@ export function Skills() {
               {/* Concrete Proof Links */}
               <div className="md:col-span-3">
                 <p className="text-ink-muted font-mono text-[11px] font-medium tracking-[0.06em] uppercase">
-                  Dibuktikan di
+                  {dict.skills.provenIn}
                 </p>
                 <div className="mt-1.5 flex flex-wrap gap-x-2 gap-y-1 text-[13px]">
                   {cap.proofLinks.map((proof, idx) => (
                     <span key={proof.label} className="inline-flex items-center gap-2">
                       <Link
                         href={proof.href}
-                        className="text-ink-primary hover:text-accent-highlight underline decoration-border-strong underline-offset-4 transition-colors"
+                        className="text-ink-primary hover:text-accent-highlight decoration-border-strong underline underline-offset-4 transition-colors"
                       >
                         {proof.label}
                       </Link>

@@ -4,15 +4,15 @@ import { Skills } from "@/components/sections/skills";
 import { TrackRecord } from "@/components/sections/track-record";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
-import { getAllProjects } from "@/lib/mdx";
+import { getAllProjectsByLocale } from "@/lib/mdx";
 
 export default async function Home() {
-  const projects = getAllProjects();
+  const projectsByLocale = getAllProjectsByLocale();
 
   return (
     <div className="flex flex-col">
       <Hero />
-      <Projects projects={projects} />
+      <Projects projectsByLocale={projectsByLocale} />
       <Skills />
       <TrackRecord />
       <About />

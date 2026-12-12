@@ -1,16 +1,22 @@
+"use client";
+
 import Link from "next/link";
 import { siteConfig } from "@/lib/utils";
-
-const footerLinks = [
-  { href: "/#work", label: "Work" },
-  { href: "/#capabilities", label: "Capabilities" },
-  { href: "/#track-record", label: "Track Record" },
-  { href: "/#about", label: "About" },
-  { href: "/privacy", label: "Privacy Policy" },
-];
+import { useLanguage } from "./language-provider";
+import { getDictionary } from "@/lib/i18n";
 
 export function Footer() {
+  const { locale } = useLanguage();
+  const dict = getDictionary(locale);
   const currentYear = new Date().getFullYear();
+
+  const footerLinks = [
+    { href: "/#work", label: dict.footer.work },
+    { href: "/#capabilities", label: dict.footer.capabilities },
+    { href: "/#track-record", label: dict.footer.trackRecord },
+    { href: "/#about", label: dict.footer.about },
+    { href: "/privacy", label: dict.footer.privacy },
+  ];
 
   return (
     <footer className="border-border-default bg-canvas border-t">

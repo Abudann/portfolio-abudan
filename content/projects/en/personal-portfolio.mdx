@@ -1,0 +1,38 @@
+---
+title: "Personal Portfolio"
+slug: "personal-portfolio"
+category: "Web App"
+role: "Full-Stack Web Developer & UI Designer"
+techStack: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS v4", "MDX", "Resend", "Cloudflare Turnstile"]
+timeline: "Jul – Dec 2026"
+status: "Maintained"
+shortDescription: "Warm Editorial Craft × Swiss Geometry developer portfolio built on Next.js 16 with full EN/ID bilingual support, static MDX case studies, zero-Framer-Motion CSS animations, and custom domain SEO."
+problem: "Generic developer templates often sacrifice readability, visual identity, and performance—hiding real engineering proof behind heavy animation libraries, dark-mode clichés, and single-language copy."
+solution: "Engineered a bespoke Next.js 16 App Router portfolio anchored in a Warm Editorial Craft × Swiss Geometry design system (warm paper surfaces, matte charcoal dark mode, 6px precision controls), complete EN/ID bilingual switching across all 9 MDX case studies, pure-CSS motion, dynamic SEO (sitemap, JSON-LD, monogram icon, OG image), and a Turnstile-protected Resend contact API."
+features:
+  [
+    "Warm Editorial Craft × Swiss Geometry design system (light-first warm paper & matte organic charcoal dark mode, 6px button radius)",
+    "Full EN/ID bilingual experience (English default) spanning all UI sections, 9 MDX case studies, Privacy/404 pages, and locale-aware CV downloads",
+    "Static MDX case study engine with custom 9:16 video showcase and portrait mobile UI lightbox gallery",
+    "Zero-Framer-Motion pure-CSS animations respecting prefers-reduced-motion for lean client bundles",
+    "Technical SEO foundation on www.abudan.my.id: canonical metadata, dynamic sitemap.ts, Person + WebSite JSON-LD, OpenGraph image, and monogram app icon",
+    "Rate-limited Contact API route secured by Cloudflare Turnstile and delivered via Resend",
+  ]
+challenges: "Migrating from a single-language, Framer Motion-heavy layout to a statically generated Next.js 16 bilingual architecture—pre-compiling both EN and ID MDX bodies on the server so language switching happens instantaneously without client markdown parsers or layout shift."
+lessonsLearned: "Restraint beats visual noise: replacing heavy JS animation libraries with semantic CSS tokens, Swiss spacing grids, and evidence-backed case studies makes both perceived speed and recruiter clarity dramatically stronger."
+order: 8
+featured: false
+thumbnail: "/images/thumb-project-portofolio.png"
+githubUrl: "https://github.com/Abudann/portfolio-abudan"
+demoUrl: "https://www.abudan.my.id"
+---
+
+# Personal Portfolio — Warm Editorial Craft × Swiss Geometry
+
+This portfolio was built from scratch on **Next.js 16 (App Router)** and **Tailwind CSS v4** as both a showcase of shipped engineering work and a deliberate exercise in interface craft, performance, and technical SEO.
+
+## Design System & Architecture Decisions
+
+- **Warm Editorial Craft × Swiss Geometry:** Built light-first on warm paper surfaces (`#F6F3EC` / `#FFFDF9`) with deep forest (`#1D4635`) and terracotta (`#B84E27`) accents, paired with a matte organic charcoal dark mode—zero neon glow or glassmorphism clichés, strict `6px` interactive radii, and tabular editorial typography (`Plus Jakarta Sans`, `Instrument Serif`, `JetBrains Mono`).
+- **Instant Bilingual Static Rendering (EN / ID):** Every page and all 9 MDX case studies are pre-compiled on the server for both English and Indonesian, enabling zero-latency client switching while keeping downloaded CVs, ARIA labels, and narrative content fully synchronized.
+- **Lean Performance & CI:** Removed `framer-motion` in favor of pure-CSS `@keyframes` honoring `prefers-reduced-motion`, added dynamic `sitemap.ts`, `Person` + `WebSite` JSON-LD structured data, and automated typecheck, lint, and build verification via GitHub Actions before deploying to **www.abudan.my.id** on Vercel.

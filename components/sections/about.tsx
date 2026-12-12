@@ -1,7 +1,13 @@
+"use client";
+
 import Image from "next/image";
-import { siteConfig } from "@/lib/utils";
+import { useLanguage } from "@/components/shared/language-provider";
+import { getDictionary } from "@/lib/i18n";
 
 export function About() {
+  const { locale } = useLanguage();
+  const dict = getDictionary(locale);
+
   return (
     <section id="about" className="border-border-default bg-subtle border-y py-20 md:py-24">
       <div className="section-container">
@@ -11,29 +17,29 @@ export function About() {
             <div className="border-border-default bg-canvas relative aspect-[4/3] w-full overflow-hidden rounded-[6px] border">
               <Image
                 src="/images/about-coding.jpg"
-                alt="Abudan mengembangkan aplikasi menggunakan Fedora Linux"
+                alt={dict.about.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 480px"
                 className="object-cover"
               />
             </div>
             <figcaption className="text-ink-muted mt-2.5 px-0.5 font-mono text-[11px] tracking-[0.04em] uppercase">
-              Fedora Linux Daily Driver · {siteConfig.location}
+              {dict.about.imageCaption}
             </figcaption>
           </figure>
 
           {/* Right: Concise Human Narrative + Hairline Facts Strip */}
           <div className="space-y-5 lg:col-span-7">
             <p className="text-accent-highlight font-mono text-xs font-medium tracking-[0.06em] uppercase">
-              04 / About Me
+              {dict.about.eyebrow}
             </p>
 
             <h2 className="text-ink-primary text-3xl leading-[1.16] font-semibold tracking-[-0.02em] md:text-[34px]">
-              {siteConfig.about.heading}
+              {dict.about.heading}
             </h2>
 
             <div className="space-y-4">
-              {siteConfig.about.paragraphs.map((paragraph, i) => (
+              {dict.about.paragraphs.map((paragraph, i) => (
                 <p
                   key={i}
                   className="text-ink-secondary max-w-2xl text-sm leading-[1.7] md:text-[15px]"
@@ -44,7 +50,7 @@ export function About() {
             </div>
 
             <dl className="border-border-default grid gap-5 border-t pt-6 sm:grid-cols-3">
-              {siteConfig.about.facts.map((fact) => (
+              {dict.about.facts.map((fact) => (
                 <div key={fact.label} className="space-y-1">
                   <dt className="text-ink-muted font-mono text-[11px] font-medium tracking-[0.06em] uppercase">
                     {fact.label}
