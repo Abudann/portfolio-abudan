@@ -92,7 +92,7 @@ export function Hero() {
             <figure className="border-border-default bg-surface rounded-[10px] border p-3">
               <div className="border-border-default bg-subtle relative aspect-[4/4.65] w-full overflow-hidden rounded-[6px] border">
                 <Image
-                  src="/images/abudan-formal.png"
+                  src="/images/abudan-yesist12-hero.webp"
                   alt={dict.hero.portraitAlt}
                   fill
                   priority
